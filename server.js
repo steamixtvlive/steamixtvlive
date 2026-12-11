@@ -10,8 +10,8 @@ const ROOT = __dirname;
 // Tarayıcı adres çubuğunda yalnızca site adresi görünür; GitHub adresi gösterilmez.
 const WINDOWS_SOURCE =
   process.env.WINDOWS_DOWNLOAD_URL ||
-  'https://github.com/steamixtvlive/LUM-NA/releases/latest/download/Lumina-1.1.1-x64.exe';
-const WINDOWS_FILENAME = 'Lumina-Setup-1.1.1.exe';
+  'https://github.com/steamixtvlive/LUM-NA/releases/latest/download/Lumina-1.1.2-x64.exe';
+const WINDOWS_FILENAME = 'Lumina-Setup-1.1.2.exe';
 
 // Shopier sipariş kodları sunucuda doğrulanır. Kodlar Render ortam değişkeninde
 // virgülle ayrılmış olarak tutulur; uygulama paketine gömülmez.
