@@ -70,7 +70,7 @@
   const lines = [
     ['MIRA', "The bridge collapsed last winter. We'll have to wade through the river.", 'Köprü geçen kış çöktü. Nehri yürüyerek geçmemiz gerekecek.'],
     ['ARTHUR', 'We need to reach the wagon before nightfall.', 'Gece olmadan arabaya ulaşmalıyız.'],
-    ['GÖREV', 'Find the old lighthouse keeper.', 'Yaşlı deniz feneri bekçisini bul.'],
+    ['Görev', 'Find the old lighthouse keeper.', 'Yaşlı deniz feneri bekçisini bul.'],
     ['KAI', "Stay close to me and keep your weapon ready.", 'Bana yakın dur ve silahını hazır tut.'],
   ];
   const en = document.getElementById('demoEn');
