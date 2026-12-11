@@ -1,769 +1,442 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0A0A0A">
-<title>LUMİNA — Oyunların dilini değiştiren canlı çeviri</title>
-<meta name="description" content="LUMİNA, oyun ekranındaki altyazıyı Windows OCR ile okur, Türkçeye çevirir ve oyunun üstünde gösterir. Windows 10/11 için masaüstü uygulaması. Günlük 2 saat ücretsiz kullanım.">
-<meta name="keywords" content="LUMİNA, oyun çeviri, canlı altyazı, Windows OCR, Türkçe oyun çevirisi, oyun üstü kaplama, ikinci ekran, LUMİNA Pro">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMİNA — Oyunun dili artık Türkçe</title>
+<meta name="description" content="LUMİNA, oyun ekranındaki yazıları Windows OCR ile okur, anında Türkçeye çevirir ve oyunun üstünde gösterir. Her gün 2 saat ücretsiz. Pro 550 ₺, satın alım yalnızca uygulama içinden yapılır.">
+<meta name="theme-color" content="#06040f">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://luminatranslator.onrender.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LUMİNA — Oyunun her cümlesi artık Türkçe.">
-<meta property="og:description" content="Ekrandaki altyazıyı yakala, Türkçeye çevir, oyunun üstünde göster. Windows 10/11 için LUMİNA masaüstü uygulaması.">
-<meta property="og:url" content="https://luminatranslator.onrender.com/">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="LUMİNA">
+<meta property="og:title" content="LUMİNA — Oyunun dili artık Türkçe">
+<meta property="og:description" content="Ekrandaki yazılar anında Türkçe altyazı olur. Her gün 2 saat ücretsiz; Pro 550 ₺ ve satın alım uygulama içinden yapılır.">
+<meta property="og:url" content="https://luminatranslator.onrender.com/">
 <meta property="og:image" content="https://luminatranslator.onrender.com/assets/img/app/01-kontrol-merkezi.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="933">
+<meta property="og:image:alt" content="LUMİNA kontrol merkezi: canlı oyun görüntüsü ve Türkçe altyazı">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LUMİNA — Oyunun her cümlesi artık Türkçe.">
-<meta name="twitter:description" content="Windows OCR ile canlı altyazı çevirisi, oyun üstü kaplama ve ikinci ekran. Windows 10/11.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/favicon.svg">
-<link rel="stylesheet" href="assets/css/styles.css?v=1.0.0">
-<script>document.documentElement.classList.add('js');</script>
+<meta name="twitter:title" content="LUMİNA — Oyunun dili artık Türkçe">
+<meta name="twitter:description" content="Windows OCR ile canlı altyazı çevirisi, oyun üstü kaplama ve ikinci ekran. Her gün 2 saat ücretsiz; Pro 550 ₺, satın alım uygulama içinde.">
+<link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/img/logo.png">
+<link rel="preload" href="/assets/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css?v=1.2.1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Türkçeye çeviren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/InStock"}}
+</script>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 
-<!-- marka tanımları (kelime markası yayı + parıltı + süpürme) -->
-<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+<!-- Simgeler -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <path id="wmArc" d="M 6 70 Q 110 50 214 70" fill="none"/>
-    <filter id="wmGlow" x="-25%" y="-60%" width="150%" height="240%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="b1"/>
-      <feMerge>
-        <feMergeNode in="b2"/>
-        <feMergeNode in="b1"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <clipPath id="wmSweepClip">
-      <rect class="wm-sweep" x="-70" y="0" width="54" height="80"/>
-    </clipPath>
-    <symbol id="brandWordmark" viewBox="0 0 220 78">
-      <text class="wordmark__text" font-size="54" letter-spacing="0.5" filter="url(#wmGlow)">
-        <textPath href="#wmArc" startOffset="50%" text-anchor="middle">LUMİNA</textPath>
-      </text>
-      <text class="wordmark__text wordmark__text--sweep" font-size="54" letter-spacing="0.5" clip-path="url(#wmSweepClip)">
-        <textPath href="#wmArc" startOffset="50%" text-anchor="middle">LUMİNA</textPath>
-      </text>
-    </symbol>
-    <symbol id="brandWordmarkFlat" viewBox="0 0 220 78">
-      <text class="wordmark__text" font-size="54" letter-spacing="0.5">
-        <textPath href="#wmArc" startOffset="50%" text-anchor="middle">LUMİNA</textPath>
-      </text>
-      <text class="wordmark__text wordmark__text--sweep" font-size="54" letter-spacing="0.5" clip-path="url(#wmSweepClip)">
-        <textPath href="#wmArc" startOffset="50%" text-anchor="middle">LUMİNA</textPath>
-      </text>
-    </symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
+    <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-screens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="9" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1.2"/><path d="M6 18h5M8.5 14v4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V6a2 2 0 0 0-3-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1\"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="m8 12.5 2.6 2.5L16 9.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.5 7.5-9.5V6z"/><path d="m8.5 12 2.3 2.3 4.7-4.7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 15.5c-2.5 0-4-1.5-4-3.5s1.5-3.5 4-3.5c3.5 0 4.5 7 8 7 2.5 0 4-1.5 4-3.5s-1.5-3.5-4-3.5c-3.5 0-4.5 7-8 7z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2l2.6 12.5h12L22 7H6"/></symbol>
   </defs>
 </svg>
 
-<!-- ================= SPLASH / INTRO ================= -->
-<div class="splash" id="splash">
-  <div class="splash__grid" aria-hidden="true"></div>
-  <span class="splash__bloom splash__bloom--1" aria-hidden="true"></span>
-  <span class="splash__bloom splash__bloom--2" aria-hidden="true"></span>
-  <div class="splash__scan" aria-hidden="true"></div>
-
-  <div class="splash__center">
-    <svg class="wordmark splash__wordmark" viewBox="0 0 220 78" role="img" aria-label="LUMİNA">
-      <use href="#brandWordmark"/>
-    </svg>
-    <p class="splash__cats">ÇEVİR · OKU · OYNA</p>
-  </div>
-
-  <div class="splash__bottom">
-    <p class="splash__copy">© RENDIR MEDİA 2027 — TÜM HAKLARI SAKLIDIR</p>
-  </div>
-
-  <button class="splash__skip" id="splashSkip" type="button">Atla</button>
-</div>
-<noscript><style>.splash{display:none}</style></noscript>
-
-<a class="skip-link" href="#anasayfa">İçeriğe geç</a>
-
-<!-- ================= HEADER ================= -->
-<header class="site-head" id="siteHead">
-  <div class="announce">
-    <div class="container announce__inner">
-      <span class="announce__live"><span class="announce__livedot" aria-hidden="true"></span>YAYINDA</span>
-
-      <div class="announce__ticker" aria-label="Son güncelleme notları">
-        <div class="announce__track">
-          <div class="announce__group">
-            <span class="announce__note">v1.0 yayında · Canlı ekran çevirisi</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Windows OCR ile yerel okuma</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Oyun üstü Türkçe altyazı kaplaması</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Oyun profilleri ve yama kütüphanesi</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">QR ile ikinci ekran desteği</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Windows 10/11 · günlük 2 saat ücretsiz</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-          </div>
-          <div class="announce__group" aria-hidden="true">
-            <span class="announce__note">v1.0 yayında · Canlı ekran çevirisi</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Windows OCR ile yerel okuma</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Oyun üstü Türkçe altyazı kaplaması</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Oyun profilleri ve yama kütüphanesi</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">QR ile ikinci ekran desteği</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-            <span class="announce__note">Windows 10/11 · günlük 2 saat ücretsiz</span>
-            <span class="announce__dotsep" aria-hidden="true"></span>
-          </div>
-        </div>
-      </div>
-
-      <a class="announce__link" href="#indir">İndir <span aria-hidden="true">→</span></a>
-      <span class="announce__clock" id="liveClock" aria-label="Canlı saat">--:--:--</span>
-    </div>
-  </div>
-
-  <div class="nav" id="nav">
-    <div class="nav__inner container">
-      <a class="brand" href="#anasayfa" aria-label="LUMİNA ana sayfa">
-        <svg class="wordmark" viewBox="0 0 220 78" role="img" aria-label="LUMİNA">
-          <use href="#brandWordmarkFlat"/>
-        </svg>
-        <span class="brand__tag">PC</span>
-      </a>
-
-      <nav class="nav__links" id="navLinks" aria-label="Ana menü">
-        <a href="#anasayfa" class="nav__link is-active">Ana Sayfa</a>
-        <a href="#ozellikler" class="nav__link">Özellikler</a>
-        <a href="#canli-ceviri" class="nav__link">Canlı Çeviri</a>
-        <a href="#ekranlar" class="nav__link">Ekranlar</a>
-        <a href="#planlar" class="nav__link">Planlar</a>
-        <a href="#sss" class="nav__link">SSS</a>
-        <a href="#indir" class="btn btn--primary btn--sm nav__cta">Windows İndir</a>
-      </nav>
-
-      <button class="nav__toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="34" height="34">LUMİNA</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#fiyatlandirma">Fiyatlandırma</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#ekranlar">Ekranlar</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <a class="btn btn-primary btn-sm nav-cta" href="#indir" aria-label="Windows için indir"><svg><use href="#i-down"/></svg><span>Windows için indir</span></a>
+    <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-
-<!-- ================= HERO ================= -->
-<section class="hero" id="anasayfa">
-  <div class="hero__bg" aria-hidden="true">
-    <span class="glow glow--1"></span>
-    <span class="glow glow--2"></span>
-    <span class="glow glow--3"></span>
-    <span class="grid-lines"></span>
-  </div>
-
-  <div class="container hero__inner">
-    <div class="hero__copy">
-      <span class="badge">
-        <span class="badge__dot"></span>
-        YENİ SÜRÜM · v1.0
-      </span>
-
-      <h1 class="hero__title">
-        Oyunun her cümlesi<br>
-        artık <span class="grad hero__last">Türkçe.</span>
-      </h1>
-
-      <p class="hero__text">
-        LUMİNA; ekrandaki altyazıyı Windows OCR ile okur, saniyeler içinde Türkçeye çevirir
-        ve oyunun üstüne yerleştirir. Görüntü bilgisayarında kalır, yalnızca metin çeviriye gider.
-      </p>
-
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--lg btn--download" href="/indir/windows">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          <span>Windows için indir<small>v1.0.0 · Windows 10/11</small></span>
-        </a>
-        <a class="btn btn--ghost btn--lg" href="#ozellikler">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 17.3 6.2 20.8l1.6-6.6L2.6 9.8l6.8-.5z"/></svg>
-          Özellikleri Keşfet
-        </a>
-      </div>
-
-      <ul class="hero__meta">
-        <li><strong>2 saat</strong><span>Günlük ücretsiz</span></li>
-        <li><strong>Windows</strong><span>10 / 11 · 64-bit</span></li>
-      </ul>
-
-      <div class="hero__works">
-        <span class="hero__works-label">Uyumlu</span>
-        <div class="chips">
-          <span class="device-pill device-pill--sm device-pill--green"><span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg></span><span class="device-pill__name">Windows PC</span></span>
-          <span class="device-pill device-pill--sm device-pill--blue"><span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4"/><path d="M11 18h2"/></svg></span><span class="device-pill__name">PS5 Remote Play</span></span>
-          <span class="device-pill device-pill--sm device-pill--violet"><span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15h18"/><path d="M8 21h8"/></svg></span><span class="device-pill__name">Oyun üstü kaplama</span></span>
-          <span class="device-pill device-pill--sm device-pill--teal"><span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span class="device-pill__name">İkinci ekran</span></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__visual">
-      <div class="stage" id="stage">
-        <span class="stage__halo" aria-hidden="true"></span>
-
-        <div class="tv" aria-hidden="true">
-          <div class="tv__frame">
-            <div class="tv__screen">
-              <div class="screen__glow"></div>
-              <img class="app-shot" src="assets/img/app/01-kontrol-merkezi.jpg" alt="" decoding="async">
-              <div class="scanlines"></div>
-              <div class="tv__flash"></div>
-            </div>
+  <!-- ===== Giriş ===== -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill reveal"><b>2 SAAT</b> her gün ücretsiz · Pro 550 ₺</span>
+          <h1 class="reveal">Oyunun dili artık <span class="grad">Türkçe</span>.</h1>
+          <p class="lead reveal">Oyundaki diyaloglar, görevler ve menüler ekrandan okunur; Türkçesi anında altyazı olarak belirir. Bilgisayarında, oyunun üstünde, senin ritminde.</p>
+          <div class="cta reveal">
+            <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-win"/></svg>Windows için ücretsiz indir</a>
+            <a class="btn btn-ghost" href="#fiyatlandirma">Fiyatlandırma</a>
           </div>
-          <div class="tv__stand"><i></i></div>
-          <span class="float-badge float-badge--1">Canlı OCR</span>
-          <span class="float-badge float-badge--2">Türkçe altyazı</span>
+          <p class="phone-note reveal">Telefondan bakıyorsun: LUMİNA <b>Windows bilgisayarda</b> çalışır. <button type="button" data-share>Bağlantıyı bilgisayarına gönder</button></p>
+          <p class="meta reveal"><span>Windows 10 / 11</span><span>64 bit</span><span>Günde 2 saat ücretsiz</span><span>Pro 550 ₺ · uygulama içinden</span></p>
         </div>
 
-        <div class="phone" aria-hidden="true">
-          <div class="phone__screen">
-            <span class="phone__notch"></span>
-            <div class="phone__head">
-              <span class="phone__logo">L</span>
-              <span class="phone__title">İkinci Ekran</span>
-            </div>
-            <div class="phone__hero">
-              <span class="phone__kicker">CANLI ÇEVİRİ</span>
-              <strong>Telefonunda oku</strong>
-              <span class="phone__line"><i></i></span>
-              <small>QR ile bağlan · aynı ağ</small>
-            </div>
-            <div class="phone__row"><b></b><b></b><b></b></div>
-            <div class="phone__nav"><i></i><i></i><i></i><i></i></div>
+        <div class="stage reveal">
+          <div class="window" id="heroWindow">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <img src="/assets/img/app/01-kontrol-merkezi.jpg" width="1600" height="933" alt="LUMİNA kontrol merkezi: canlı oyun görüntüsü, okunan alan ve Türkçe altyazı">
+          </div>
+          <div class="float-sub" aria-live="off">
+            <div class="lbl"><span class="dot"></span>CANLI ÇEVİRİ</div>
+            <div class="en" id="demoEn"></div>
+            <div class="tr" id="demoTr"></div>
           </div>
         </div>
-
-        <span class="stage__caption"><i></i> Bilgisayarda çevir, telefonda oku.</span>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="hero__fade" aria-hidden="true"></div>
-</section>
-
-<!-- ================= ÖZELLİK ŞERİDİ ================= -->
-<div class="feat-strip">
-  <div class="container feat-strip__grid">
-    <div class="feat-strip__item">
-      <span class="feat-strip__icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="m9 9 2 2 4-4"/></svg></span>
-      <div><b>Canlı OCR</b><span>Windows ile yerel okuma</span></div>
-    </div>
-    <div class="feat-strip__item">
-      <span class="feat-strip__icon"><svg viewBox="0 0 24 24"><path d="M4 5h10v10H4z"/><path d="M10 15h10v6H10z"/><path d="m8 9 2 2 4-4"/></svg></span>
-      <div><b>Türkçe Çeviri</b><span>Anında, oyunun üstünde</span></div>
-    </div>
-    <div class="feat-strip__item">
-      <span class="feat-strip__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10M7 12h7M7 17h4"/></svg></span>
-      <div><b>Oyun Üstü Kaplama</b><span>Tıklamayı geçiren katman</span></div>
-    </div>
-    <div class="feat-strip__item">
-      <span class="feat-strip__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M9 7h6"/></svg></span>
-      <div><b>İkinci Ekran</b><span>Telefon ve tablet desteği</span></div>
+  <div class="strip">
+    <div class="wrap">
+      <span><svg><use href="#i-pc"/></svg>PC oyunları</span>
+      <span><svg><use href="#i-screens"/></svg>Oyun üstü altyazı</span>
+      <span><svg><use href="#i-bolt"/></svg>Anında çeviri</span>
+      <span><svg><use href="#i-book"/></svg>Hazır yamalar</span>
+      <span><svg><use href="#i-shield"/></svg>Yerel OCR</span>
     </div>
   </div>
-</div>
 
-<!-- ================= ÖZELLİKLER ================= -->
-<section class="features" id="ozellikler">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">Neden LUMİNA?</span>
-      <h2 class="section-head__title">Oyunun dilini <span class="grad">değiştiren katman</span></h2>
-      <p class="section-head__text">Aynı uygulama, aynı akış, aynı hız. Ekrandaki altyazıyı yakala, Türkçeye taşı ve oyunun ritmini bozmadan okumaya devam et.</p>
-    </div>
-
-    <div class="bento">
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="m9 9 2 2 4-4"/></svg>
-        </div>
-        <h3>Canlı ekran çevirisi</h3>
-        <p>Windows OCR ekranın alt veya orta bölgesini okur; tanınan metin saniyeler içinde Türkçeye çevrilir.</p>
-        <span class="fcard__tag">Windows OCR</span>
-      </article>
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><path d="M13 13h4M13 16h2"/></svg>
-        </div>
-        <h3>Oyun üstü kaplama</h3>
-        <p>Çeviri, ayrı ve tıklama geçirmeyen bir katmanda gösterilir. Oyununu bölmez, fareni engellemez.</p>
-        <span class="fcard__tag">Tıklama geçirmez</span>
-      </article>
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><path d="M7 8h10M7 16h10"/><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M7 11v2M17 11v2"/></svg>
-        </div>
-        <h3>Oyun profilleri</h3>
-        <p>Her oyun için dil, yakalama bölgesi ve yama bilgisini ayrı sakla. Aynı ayarları tekrar kurmana gerek kalmasın.</p>
-        <span class="fcard__tag">Oyun başına</span>
-      </article>
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 13h6v6H4zM14 13h6v6h-6z"/></svg>
-        </div>
-        <h3>Yama kütüphanesi</h3>
-        <p>Hazır çeviri paketlerini keşfet, oyununa uygun olanı tek tıkla işaretle. Yeni içerikler kütüphaneye eklenir.</p>
-        <span class="fcard__tag">Hazır çeviriler</span>
-      </article>
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/><path d="M9 7h6"/></svg>
-        </div>
-        <h3>İkinci ekran</h3>
-        <p>Telefonunu veya tabletini aynı ağdan bağla; çeviriyi QR kodla aç, oyunun altyazısını bağımsız ekranda oku.</p>
-        <span class="fcard__tag">QR ile bağlan</span>
-      </article>
-
-      <article class="fcard reveal">
-        <div class="fcard__icon">
-          <svg viewBox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <h3>Yerel öncelikli</h3>
-        <p>Ekran görüntüsü bilgisayarında işlenir, sunucuya yüklenmez. Çeviri servisine yalnızca tanınan metin gönderilir.</p>
-        <span class="fcard__tag">Görüntü cihazda</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CANLI ÇEVİRİ ================= -->
-<section class="spotlight" id="canli-ceviri">
-  <div class="spotlight__bg" aria-hidden="true"></div>
-  <div class="container spotlight__grid">
-    <div class="spotlight__copy reveal">
-      <span class="section-head__kicker">Canlı çeviri</span>
-      <h2 class="spotlight__title">Altyazıyı yakala, <span class="grad">Türkçeye taşı.</span></h2>
-      <p class="spotlight__text">
-        LUMİNA oyunun alt veya orta bölgesindeki yazıyı okur, çevirir ve istediğin stilde
-        oyunun üstüne yerleştirir. Kaynak metni istersen açık bırak, istersen yalnızca Türkçeyi göster.
-      </p>
-      <ul class="ticks">
-        <li>Alt bölge, orta bölge veya tam ekran yakalama.</li>
-        <li>6 dil arasında kaynak ve hedef dil seçimi.</li>
-        <li>Yazı boyutu, renk, arka plan ve konum ayarı.</li>
-        <li>Düşük gecikme; oyunun ritmini bozmayan hafif arayüz.</li>
-      </ul>
-      <a class="btn btn--ghost" href="/indir/windows">Windows sürümünü indir</a>
-    </div>
-
-    <div class="substage reveal" aria-hidden="true">
-      <div class="substage__screen">
-        <div class="substage__art"></div>
-        <img class="substage__shot" src="assets/img/app/01-kontrol-merkezi.jpg" alt="" loading="lazy" decoding="async">
-        <span class="substage__caption">LUMİNA · CANLI KATMAN</span>
-        <div class="substage__sub">
-          <span>The old lighthouse still stands beyond the harbor.</span>
-          <b>Eski deniz feneri hâlâ limanın ötesinde duruyor.</b>
-        </div>
+  <!-- ===== Özellikler ===== -->
+  <section id="ozellikler">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Seni neler bekliyor</div>
+        <h2>Oyun senin dilinde.<br>Gerisini biz hallederiz.</h2>
+        <p>Oyun dosyalarına dokunmaz, yama kurmanı istemez. Ekranda ne yazıyorsa okur ve çevirir; oyun hangi oyun olursa olsun.</p>
       </div>
 
-      <div class="submenu">
-        <div class="submenu__head">
-          <span>ÇEVİRİ AYARLARI</span>
-          <small>canlı</small>
-        </div>
-        <div class="submenu__row"><span>Kaynak dil</span><i>EN</i></div>
-        <div class="submenu__row is-on"><span>Hedef dil</span><i>TR</i><b>✓</b></div>
-        <div class="submenu__row"><span>Yakalama bölgesi</span><i>ALT</i></div>
-        <div class="submenu__row"><span>Oyun üstü kaplama</span><i>AÇIK</i></div>
-        <div class="submenu__foot"><span class="pulse-dot"></span> Görüntü cihazda işlenir, yalnızca metin çevrilir</div>
+      <div class="bento">
+        <article class="tile big span-6 t-teal reveal">
+          <div>
+            <div class="ico"><svg><use href="#i-bolt"/></svg></div>
+            <h3>Diyalog bitmeden Türkçesi ekranda</h3>
+            <p>Altyazı değiştikçe Türkçesi oyunun üstünde, aynı yerde belirir. Tek tuşla aç, tek tuşla kapat. Günlük 2 saat ücretsiz; Pro ile süre sınırı kalkar.</p>
+            <div class="chips"><span>Oyun üstü kaplama</span><span>Düşük gecikme</span><span>Yerel OCR</span></div>
+          </div>
+          <div class="shot live-shot">
+            <img src="/assets/img/app/01-kontrol-merkezi.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA canlı çeviri ekranı">
+            <div class="live-caption">
+              <span class="lbl"><i class="dot"></i>CANLI ÇEVİRİ</span>
+              <small>The old lighthouse still stands beyond the harbor.</small>
+              <strong>Eski deniz feneri hâlâ limanın ötesinde duruyor.</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="tile span-3 t-blue reveal">
+          <div class="ico"><svg><use href="#i-clock"/></svg></div>
+          <h3>Her gün 2 saat ücretsiz</h3>
+          <p>Hesabını oluştur, kitaplığın hazırlanırken bekle; sonra günde 2 saat boyunca tüm özellikleri dene. Kredi kartı istemez, reklam göstermez.</p>
+          <div class="glowbg" style="background:var(--blue)"></div>
+        </article>
+
+        <article class="tile span-3 t-violet reveal">
+          <div class="ico"><svg><use href="#i-infinity"/></svg></div>
+          <h3>Sınırsız Pro, uygulama içinde</h3>
+          <p>2 saat yetmediğinde LUMİNA Pro'yu uygulamanın Pro ekranından 550 ₺'ye aç. Etkinleşince abonelik türün <b>Sınırsız</b> olur ve günlük süre sınırı kalkar.</p>
+          <div class="glowbg" style="background:var(--violet)"></div>
+        </article>
+
+        <article class="tile span-4 t-teal reveal">
+          <div class="ico"><svg><use href="#i-shield"/></svg></div>
+          <h3>Ekranın sende kalır</h3>
+          <p>Yazı okuma bilgisayarında yapılır; ekran görüntün hiçbir sunucuya yüklenmez.</p>
+          <div class="stat">120<small> dk / gün ücretsiz</small></div>
+        </article>
+
+        <article class="tile span-4 t-amber reveal">
+          <div class="ico"><svg><use href="#i-screens"/></svg></div>
+          <h3>Altyazı istediğin ekranda</h3>
+          <p>Oyun ana monitörde, Türkçe altyazı ikinci monitörde, kasada ya da telefonda.</p>
+        </article>
+
+        <article class="tile span-4 t-pink reveal">
+          <div class="ico"><svg><use href="#i-brush"/></svg></div>
+          <h3>Senin tarzında altyazı</h3>
+          <p>Yazı tipi, renk, boyut, gölge ve konum. Hazır stillerden birini seç ya da kendin ayarla.</p>
+        </article>
+
+        <article class="tile full t-violet reveal themes">
+          <div class="themes-head">
+            <div class="ico"><svg><use href="#i-brush"/></svg></div>
+            <div>
+              <h3>Uygulamanın içi de senin tarzında</h3>
+              <p>Kontrol merkezi, profiller, yamalar, ayarlar ve altyazı stüdyosu; hepsi tek pencerede, aynı dilde.</p>
+            </div>
+          </div>
+          <div class="theme-row">
+            <figure><img src="/assets/img/app/05-ayarlar.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA ayarlar ekranı"><figcaption>Ayarlar</figcaption></figure>
+            <figure><img src="/assets/img/app/06-altyazi-gorunumu.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA altyazı görünümü"><figcaption>Altyazı stüdyosu</figcaption></figure>
+            <figure><img src="/assets/img/app/04-ikinci-ekran.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA ikinci ekran"><figcaption>İkinci ekran</figcaption></figure>
+            <figure><img src="/assets/img/app/02-oyun-profilleri.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA oyun profilleri"><figcaption>Oyun profilleri</figcaption></figure>
+            <figure><img src="/assets/img/app/03-yama-kutuphanesi.jpg" width="1600" height="933" loading="lazy" alt="LUMİNA yama kütüphanesi"><figcaption>Yama kütüphanesi</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="tile span-6 t-blue reveal">
+          <div class="ico"><svg><use href="#i-brain"/></svg></div>
+          <h3>Akıllı okuma</h3>
+          <p>Zaten Türkçe olan yazıyı çevirmez, aynı cümleyi iki kez çevirmez, karakter adlarını tanır. Her oyun için okuma alanını ve terimleri ayrı hatırlar.</p>
+        </article>
+
+        <article class="tile span-6 t-teal reveal">
+          <div class="ico"><svg><use href="#i-user"/></svg></div>
+          <h3>Kullanıcı adınla, hep aynı hesap</h3>
+          <p>Kayıt olurken seçtiğin kullanıcı adı arayüzde sabit kalır. Her açılışta o adla giriş yaparsın; kitaplığın ve tercihlerin bu bilgisayarda seninle kalır.</p>
+          <div class="chips"><span>Yerel hesap</span><span>Kullanıcı adıyla giriş</span><span>Kitaplık hazırlama</span></div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= EKRAN GÖRÜNTÜLERİ ================= -->
-<section class="features" id="ekranlar">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">Uygulamadan</span>
-      <h2 class="section-head__title">LUMİNA'nın <span class="grad">içinden kareler</span></h2>
-      <p class="section-head__text">Kontrol merkezinden ikinci ekrana, oyun profillerinden altyazı stiline kadar uygulamanın gerçek arayüzü.</p>
-    </div>
+  <!-- ===== Fiyatlandırma ===== -->
+  <section id="fiyatlandirma" class="pricing-sec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Fiyatlandırma</div>
+        <h2>Tek ödeme.<br>Kalıcı Sınırsız.</h2>
+        <p>Her gün 2 saat ücretsiz. Daha fazlası için tek seferlik 550 ₺ öde; LUMİNA Pro'yu uygulama içinden kalıcı olarak etkinleştir. Bu sitede satın alma düğmesi yoktur.</p>
+      </div>
 
-    <div class="shots">
-      <figure class="shot reveal">
-        <img src="assets/img/app/01-kontrol-merkezi.jpg" alt="LUMİNA Kontrol Merkezi ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Kontrol Merkezi</strong><span>Canlı çeviri, oturum ve günlük kullanım tek ekranda.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/02-oyun-profilleri.jpg" alt="LUMİNA Oyun Profilleri ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Oyun Profilleri</strong><span>Her oyun için dil, yakalama bölgesi ve yama.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/03-yama-kutuphanesi.jpg" alt="LUMİNA Yama Kütüphanesi ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Yama Kütüphanesi</strong><span>Hazır çeviri paketlerini keşfet ve işaretle.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/04-ikinci-ekran.jpg" alt="LUMİNA İkinci Ekran ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>İkinci Ekran</strong><span>QR ile telefon veya tablete bağlan.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/05-ayarlar.jpg" alt="LUMİNA Ayarlar ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Ayarlar</strong><span>Dil, OCR ve ekran yakalama tercihleri.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/06-altyazi-gorunumu.jpg" alt="LUMİNA altyazı görünümü ayarları" loading="lazy" decoding="async">
-        <figcaption><strong>Altyazı Görünümü</strong><span>Boyut, renk ve konumu özelleştir.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/07-yardim.jpg" alt="LUMİNA Yardım ve Hakkında ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Yardım &amp; Hakkında</strong><span>Kurulum ve kullanım rehberi.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/08-iletisim.jpg" alt="LUMİNA İletişim ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>İletişim</strong><span>Sorularını doğrudan Lumina ekibine ilet.</span></figcaption>
-      </figure>
-      <figure class="shot reveal">
-        <img src="assets/img/app/09-giris.jpg" alt="LUMİNA hesap oluşturma ekranı" loading="lazy" decoding="async">
-        <figcaption><strong>Hesap Oluştur</strong><span>Ad ve e-posta ile yerel hesap; misafir modu yok.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+      <div class="pricing-layout">
+        <article class="price-panel reveal">
+          <span class="price-plan">LUMİNA PRO · SINIRSIZ</span>
+          <div class="price-tag"><span class="price-amount">550</span><span class="price-currency">₺</span></div>
+          <p class="price-note">Tek seferlik ödeme · KDV dahil · Otomatik yenileme yok</p>
+          <ul class="price-list">
+            <li><svg><use href="#i-check"/></svg>Sınırsız canlı altyazı</li>
+            <li><svg><use href="#i-check"/></svg>PC + PS5 Remote Play</li>
+            <li><svg><use href="#i-check"/></svg>Hazır yama kütüphanesi</li>
+            <li><svg><use href="#i-check"/></svg>İkinci ekran &amp; OBS</li>
+            <li><svg><use href="#i-check"/></svg>Gelecek güncellemeler</li>
+            <li><svg><use href="#i-check"/></svg>Öncelikli destek</li>
+          </ul>
+          <a class="btn btn-primary price-buy" href="/indir/windows" data-download><svg><use href="#i-down"/></svg>Uygulamayı indir</a>
+          <p class="price-foot"><b>Not:</b> Bu sitede satın alma düğmesi yoktur; satın alım yalnızca LUMİNA uygulaması içinden yapılır. Sipariş kodunu uygulamadaki Pro ekranına gir; paket anında <b>Sınırsız</b> olarak açılır.</p>
+        </article>
 
-<!-- ================= PLANLAR ================= -->
-<section class="features" id="planlar" style="background:var(--bg)">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">Planlar</span>
-      <h2 class="section-head__title">Önce dene, <span class="grad">sonra Pro'ya geç.</span></h2>
-      <p class="section-head__text">Ücretsiz planda her gün 2 saat canlı çeviri var. LUMİNA Pro, uygulama içindeki hesap ekranından etkinleştirilir.</p>
-    </div>
-
-    <div class="plans">
-      <article class="dl__card reveal">
-        <div class="dl__icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        </div>
-        <h3>Ücretsiz</h3>
-        <p class="dl__ver">Her gün 2 saat canlı çeviri</p>
-        <ul class="ticks">
-          <li>Günlük <strong>2 saat</strong> canlı altyazı hakkı.</li>
-          <li>Canlı OCR ve Türkçe çeviri.</li>
-          <li>Oyun üstü kaplama ve altyazı stili.</li>
-          <li>Oyun profilleri ve ikinci ekran.</li>
-        </ul>
-        <a class="btn btn--ghost btn--block" href="#indir" style="margin-top:auto">Windows sürümünü indir</a>
-      </article>
-
-      <article class="dl__card dl__card--main reveal">
-        <div class="dl__top">
-          <span class="dl__icon">
-            <svg viewBox="0 0 24 24"><path d="m12 3 2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 17.3 6.2 20.8l1.6-6.6L2.6 9.8l6.8-.5z"/></svg>
-          </span>
-          <span class="dl__pill">UYGULAMA İÇİNDE</span>
-        </div>
-        <h3>LUMİNA Pro</h3>
-        <p class="dl__ver">Sınırsız canlı çeviri ve tüm özellikler</p>
-        <ul class="ticks">
-          <li>Sınırsız canlı altyazı.</li>
-          <li>Hazır yama kütüphanesi.</li>
-          <li>Öncelikli destek.</li>
-          <li>Gelecek güncellemeler dahil.</li>
-        </ul>
-        <p class="dl__note">Lisans ve fiyat bilgisi uygulama içindeki hesap ekranında gösterilir. Etkinleştirme, uygulama içinden yapılır.</p>
-        <a class="btn btn--primary btn--block" href="#indir" style="margin-top:auto">Uygulamayı indir</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CİHAZLAR ================= -->
-<section class="devices" id="cihazlar">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">Uyumlu</span>
-      <h2 class="section-head__title">Windows'ta çalışır, <span class="grad">her ekranda hissedilir</span></h2>
-      <p class="section-head__text">Masaüstünde çevir, PS5 Remote Play akışında kullan, telefonunu veya tabletini ikinci ekran yap.</p>
-    </div>
-
-    <div class="device-grid">
-      <article class="device-pill device-pill--green reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="m10 9 4 2-4 2z"/></svg></span>
-        <span class="device-pill__name">Windows 10/11</span>
-      </article>
-      <article class="device-pill device-pill--blue reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 6h4"/><path d="M11 18h2"/></svg></span>
-        <span class="device-pill__name">PS5 Remote Play</span>
-      </article>
-      <article class="device-pill device-pill--violet reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-        <span class="device-pill__name" title="Telefon">Telefon</span>
-      </article>
-      <article class="device-pill device-pill--teal reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M11 18.5h2"/></svg></span>
-        <span class="device-pill__name">Tablet</span>
-      </article>
-      <article class="device-pill device-pill--amber reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10"/><path d="M3 3l18 18"/></svg></span>
-        <span class="device-pill__name">OBS / Yayın</span>
-      </article>
-      <article class="device-pill device-pill--red reveal">
-        <span class="device-pill__icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 8v5M9.5 10.5h5"/></svg></span>
-        <span class="device-pill__name">İkinci Ekran</span>
-      </article>
-    </div>
-
-    <div class="unsupported reveal">
-      <div class="unsupported__head">
-        <span class="unsupported__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span>
-        <div>
-          <h3>Bu sürümde desteklenmeyenler</h3>
-          <p>LUMİNA masaüstü sürümü şu anda yalnızca Windows 10/11 64-bit üzerinde çalışır.</p>
+        <div class="price-steps reveal">
+          <span class="price-steps-title">Nasıl etkinleşir?</span>
+          <div class="price-step">
+            <span>1</span>
+            <div><strong>Uygulamayı indir ve aç</strong><p>Uygulamanın içindeki Pro ekranına git.</p></div>
+          </div>
+          <div class="price-step">
+            <span>2</span>
+            <div><strong>Uygulama içinden satın al</strong><p>Satın alım uygulama içinden yapılır; Shopier ödeme sayfası harici tarayıcıda açılır.</p></div>
+          </div>
+          <div class="price-step">
+            <span>3</span>
+            <div><strong>Kodu doğrula</strong><p>Kodu uygulamadaki alana gir; aboneliğin Sınırsız olur.</p></div>
+          </div>
+          <div class="code-card">
+            <span class="code-card-top"><svg><use href="#i-key"/></svg>SHOPIER SİPARİŞ KODU</span>
+            <strong>•••• ••••</strong>
+            <span class="code-card-foot"><svg><use href="#i-shield"/></svg>Yalnızca bu hesap için doğrulanır</span>
+          </div>
+          <div class="price-tagline"><svg><use href="#i-infinity"/></svg>Abonelik türü: Sınırsız</div>
         </div>
       </div>
-      <div class="unsupported__chips">
-        <span class="chip chip--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3.5c1.2.9 2 2.1 2.4 3.4M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.9.6 3.6 1.7 5"/><path d="M3 3l18 18"/></svg>macOS</span>
-        <span class="chip chip--off"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10"/><path d="M3 3l18 18"/></svg>Linux</span>
-      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= KURULUM ================= -->
-<section class="steps" id="kurulum">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">3 adım</span>
-      <h2 class="section-head__title">Dakikalar içinde <span class="grad">oyuna başla</span></h2>
-      <p class="section-head__text">Kurulum karmaşık değil. Setup'ı indir, kur, hesabını oluştur ve ilk çevirini başlat.</p>
-    </div>
-
-    <div class="steps__row">
-      <div class="step reveal">
-        <span class="step__num">1</span>
-        <h3>Setup'ı indir</h3>
-        <p>Windows bilgisayarında indirme düğmesine bas. Dosya, LUMİNA sunucusu üzerinden gelir.</p>
-        <code>Lumina-Setup-1.0.0.exe · ~94 MB</code>
+  <!-- ===== Nasıl çalışır ===== -->
+  <section id="nasil">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">Nasıl çalışır</div>
+        <h2>Üç adımda Türkçe.</h2>
+        <p>Teknik bilgi gerekmez. Uygulama her adımı ekranda gösterir.</p>
       </div>
-      <div class="step reveal">
-        <span class="step__num">2</span>
-        <h3>Kur ve aç</h3>
-        <p>Kurulumu tamamla, LUMİNA'yı aç. Windows SmartScreen uyarısında "Daha fazla bilgi" yolunu izle.</p>
-        <code>Windows 10/11 · 64-bit</code>
-      </div>
-      <div class="step reveal">
-        <span class="step__num">3</span>
-        <h3>Hesabını oluştur</h3>
-        <p>Adın ve e-posta adresinle yerel hesabını oluştur. Misafir modu yok; ana arayüz hesap sonrası açılır.</p>
-        <code>Ad + e-posta</code>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= İNDİR ================= -->
-<section class="download" id="indir">
-  <div class="download__bg" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">İndir</span>
-      <h2 class="section-head__title">Şimdi <span class="grad">indir</span>, bu akşam oyna</h2>
-      <p class="section-head__text">Windows için tek setup. Günlük 2 saat ücretsiz; Pro, uygulama içinden etkinleştirilir.</p>
-    </div>
-
-    <div class="dl">
-      <article class="dl__card dl__card--main reveal">
-        <div class="dl__top">
-          <span class="dl__icon">
-            <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          </span>
-          <span class="dl__pill">SON SÜRÜM</span>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">1</div>
+          <h3>İndir ve kur</h3>
+          <p>Windows kurulumunu indir, birkaç saniyede kur. Uygulama ilk açılışta kendi kitaplığını ve çeviri motorunu hazırlar.</p>
         </div>
-        <h3>LUMİNA Windows Setup</h3>
-        <p class="dl__ver">v1.0.0 · ilk sürüm</p>
-        <ul class="dl__facts">
-          <li><span>Boyut</span><strong>~94 MB</strong></li>
-          <li><span>Uyumluluk</span><strong>Windows 10/11 64-bit</strong></li>
-          <li><span>Paket</span><strong>LUMİNA</strong></li>
-        </ul>
-        <a class="btn btn--primary btn--block btn--lg" href="/indir/windows">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          indir · Lumina-Setup.exe
-        </a>
-        <p class="dl__note">Dosya, LUMİNA sunucusu üzerinden indirilir. Harici indirme adresi tarayıcıda gösterilmez.</p>
-      </article>
-
-      <article class="dl__card reveal">
-        <div class="dl__icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        <div class="step reveal">
+          <div class="n">2</div>
+          <h3>Kullanıcı adını oluştur</h3>
+          <p>Kullanıcı adı, e-posta ve şifreyle yerel hesabını aç. “Kitaplık hazırlanıyor” adımları bittikten sonra seni adınla karşılar.</p>
+          <div class="where"><span>Yerel hesap</span><span>Kullanıcı adıyla giriş</span><span>Günde 2 saat ücretsiz</span></div>
         </div>
-        <h3>Sistem Gereksinimleri</h3>
-        <ul class="ticks">
-          <li>Windows 10 (19041+) veya Windows 11, 64-bit.</li>
-          <li>Çeviri için internet bağlantısı.</li>
-          <li>Okunacak oyun dili için Windows OCR dil paketi.</li>
-          <li>İkinci ekran için aynı yerel ağ.</li>
-        </ul>
-      </article>
-
-      <article class="dl__card dl__card--soft reveal">
-        <div class="dl__icon">
-          <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+        <div class="step reveal">
+          <div class="n">3</div>
+          <h3>Başlat ve oyna</h3>
+          <p>Çeviriyi başlat; oyundaki yazılar değiştikçe Türkçesi kendiliğinden ekrana gelsin. Sen sadece oyna.</p>
         </div>
-        <h3>Kurulum Notu</h3>
-        <p>Setup imzasız olduğu için Windows SmartScreen uyarı gösterebilir. "Daha fazla bilgi" ve ardından "Yine de çalıştır" ile kuruluma devam edebilirsin. Güncelleme sunucusu yoktur; yeni sürüm yayınlandığında setup'ı yeniden indirip kurabilirsin.</p>
-        <span class="dl__tag">v1.0.0 · kararlı sürüm</span>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SSS ================= -->
-<section class="faq" id="sss">
-  <div class="container container--narrow">
-    <div class="section-head reveal">
-      <span class="section-head__kicker">SSS</span>
-      <h2 class="section-head__title">Sıkça sorulan <span class="grad">sorular</span></h2>
-      <p class="section-head__text">Merak edilen 8 soru ve net cevapları.</p>
-    </div>
-
-    <div class="acc" id="faq">
-      <details class="acc__item reveal" open>
-        <summary>LUMİNA nedir?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>LUMİNA, oyun ekranındaki altyazıyı Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren bir Windows masaüstü uygulamasıdır. Görüntü bilgisayarında işlenir; çeviri servisine yalnızca tanınan metin gönderilir.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>Ücretsiz mi?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>Ücretsiz planda her gün <strong>2 saat</strong> canlı çeviri hakkın vardır. Süre dolduğunda LUMİNA Pro seçeneği gösterilir. Pro'nun fiyatı ve etkinleştirme adımları uygulama içindeki hesap ekranında yer alır.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>Hangi Windows sürümlerinde çalışıyor?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>Windows 10 sürüm 19041 ve üzeri ile Windows 11'in 64-bit sürümlerinde çalışır. Windows OCR dil paketinin kurulu olması gerekir. macOS ve Linux bu sürümde desteklenmez.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>Her oyunda çalışır mı?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>LUMİNA ekrandaki yazıyı okuduğu için altyazıyı gösteren her oyun veya pencereyle kullanılabilir. Altyazının ekranda görünür olması yeterlidir. Oyunun dili, yakalama bölgesi ve altyazı stili ayarlanabilir.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>İnternet bağlantısı gerekli mi?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>OCR işlemi bilgisayarında yapılır; ancak çeviri için internet bağlantısı gerekir. Bağlantı yoksa yeni çeviri üretilemez. İkinci ekran özelliği aynı yerel ağdaki cihazlarla çalışır.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>Ekran görüntüm sunucuya gider mi?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>Hayır. Ekran görüntüsü yalnızca cihazında işlenir ve OCR için oluşturulan geçici dosya işlem sonunda silinir. Çeviri servisine yalnızca tanınan metin gönderilir; görüntü yüklenmez.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>Hesap açmak zorunlu mu?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>Evet. LUMİNA'da misafir veya geçici atlama modu yoktur. Uygulamayı kullanmak için adın ve e-posta adresinle yerel hesap oluşturman gerekir. Hesap bilgileri bu bilgisayarda saklanır.</p></div>
-      </details>
-
-      <details class="acc__item reveal">
-        <summary>İkinci ekran nasıl çalışır?<span class="acc__ico"></span></summary>
-        <div class="acc__body"><p>Telefonun veya tabletin bilgisayarla aynı Wi-Fi ağına bağlı olmalı. İkinci Ekran sayfasında oturumu başlat, QR kodu telefonunun kamerasıyla okut ve çeviriyi tarayıcıda aç. Bağlantı rastgele bir oturum anahtarıyla korunur.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CTA ================= -->
-<section class="cta">
-  <div class="container">
-    <div class="cta__box reveal">
-      <span class="cta__eyebrow">HAZIR MISIN?</span>
-      <h2>Joystick hazır. <span class="grad">Hikâye senin dilinde.</span></h2>
-      <p>LUMİNA'yı indir, hesabını oluştur ve ilk çevirini başlat. Günlük 2 saat ücretsiz.</p>
-      <div class="cta__actions">
-        <a class="btn btn--primary btn--lg" href="/indir/windows">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-          Windows için İndir
-        </a>
-        <a class="btn btn--outline btn--lg" href="#sss">Sıkça Sorulan Sorular</a>
       </div>
-      <span class="cta__meta">v1.0.0 · Windows 10/11 · Günlük 2 saat ücretsiz</span>
     </div>
-  </div>
-</section>
+  </section>
 
+  <!-- ===== Ekranlar ===== -->
+  <section id="ekranlar">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">Uygulamanın içi</div>
+        <h2>Sade, hızlı, Türkçe.</h2>
+        <p>Her şey tek pencerede. Ne yapacağını bilmediğin bir an olmaz.</p>
+      </div>
+      <div class="tabs reveal" role="tablist">
+        <button class="on" data-i="0" role="tab">Kontrol merkezi</button>
+        <button data-i="1" role="tab">Oyun profilleri</button>
+        <button data-i="2" role="tab">Yama kütüphanesi</button>
+        <button data-i="3" role="tab">İkinci ekran</button>
+        <button data-i="4" role="tab">Ayarlar</button>
+        <button data-i="5" role="tab">Altyazı stüdyosu</button>
+        <button data-i="6" role="tab">Yardım</button>
+        <button data-i="7" role="tab">İletişim</button>
+        <button data-i="8" role="tab">Giriş</button>
+        <button data-i="9" role="tab">Fiyatlandırma</button>
+        <button data-i="10" role="tab">Sınırsız paket</button>
+        <button data-i="11" role="tab">Hesap &amp; lisans</button>
+        <button data-i="12" role="tab">Kurulum</button>
+        <button data-i="13" role="tab">Hoş geldin</button>
+        <button data-i="14" role="tab">Doğrulama</button>
+      </div>
+      <div class="gallery reveal" id="gallery">
+        <img class="on" src="/assets/img/app/01-kontrol-merkezi.jpg" width="1600" height="933" alt="Kontrol merkezi" data-cap="Canlı oyun görüntüsü, okunan alan ve tek tıkla başlatma düğmeleri.">
+        <img src="/assets/img/app/02-oyun-profilleri.jpg" width="1600" height="933" alt="Oyun profilleri" loading="lazy" data-cap="Her oyun için ayrı dil, bölge ve terim profili oluştur.">
+        <img src="/assets/img/app/03-yama-kutuphanesi.jpg" width="1600" height="933" alt="Yama kütüphanesi" loading="lazy" data-cap="Hazır yamaları tek tıkla indir, oyununa uygula.">
+        <img src="/assets/img/app/04-ikinci-ekran.jpg" width="1600" height="933" alt="İkinci ekran" loading="lazy" data-cap="Altyazıyı QR kodla telefon, tablet veya ikinci monitöre taşı.">
+        <img src="/assets/img/app/05-ayarlar.jpg" width="1600" height="933" alt="Ayarlar" loading="lazy" data-cap="Dil, ekran yakalama ve kaplama tercihlerini tek yerden yönet.">
+        <img src="/assets/img/app/06-altyazi-gorunumu.jpg" width="1600" height="933" alt="Altyazı stüdyosu" loading="lazy" data-cap="Yazı boyutu, rengi, konumu ve arka planı canlı önizlemeyle ayarla.">
+        <img src="/assets/img/app/07-yardim.jpg" width="1600" height="933" alt="Yardım" loading="lazy" data-cap="Kurulum, kullanım ve sorun giderme rehberi her zaman elinin altında.">
+        <img src="/assets/img/app/08-iletisim.jpg" width="1600" height="933" alt="İletişim" loading="lazy" data-cap="Sorunu doğrudan LUMİNA ekibine ilet; cevap e-postana gelsin.">
+        <img src="/assets/img/app/09-giris.jpg" width="1600" height="933" alt="Giriş" loading="lazy" data-cap="Kullanıcı adınla giriş yap; hesabın ve tercihlerin bu cihazda kalsın.">
+        <img src="/assets/img/app/10-pro.jpg" width="1600" height="933" alt="LUMİNA Pro fiyatlandırma" loading="lazy" data-cap="LUMİNA Pro 550 ₺; tek seferlik ödeme ve uygulama içinden etkinleştirme.">
+        <img src="/assets/img/app/11-pro-aktif.jpg" width="1600" height="933" alt="Sınırsız paket aktif" loading="lazy" data-cap="Kod doğrulandıktan sonra abonelik türü Sınırsız olarak görünür.">
+        <img src="/assets/img/app/12-hesap-sinirsiz.jpg" width="1600" height="933" alt="Hesap ve lisans" loading="lazy" data-cap="Hesap sekmesinde yerel hesap, Sınırsız paket ve lisans durumu tek yerde.">
+        <img src="/assets/img/app/13-kurulum.jpg" width="1600" height="933" alt="Kitaplık hazırlanıyor" loading="lazy" data-cap="İlk girişte sekiz adımlı kitaplık ve motor hazırlığı gösterilir.">
+        <img src="/assets/img/app/14-hosgeldin.jpg" width="1600" height="933" alt="Hoş geldin ekranı" loading="lazy" data-cap="Kurulum bitince seni kullanıcı adınla karşılar.">
+        <img src="/assets/img/app/15-pro-modal.jpg" width="1600" height="933" alt="Shopier kodu doğrulama" loading="lazy" data-cap="Sipariş kodu uygulamadaki alanda doğrulanır; satın alım uygulama içinden yapılır.">
+      </div>
+      <p class="gallery-hint">Büyütmek için görsele tıkla</p>
+      <p class="gallery-cap" id="galleryCap">Canlı oyun görüntüsü, okunan alan ve tek tıkla başlatma düğmeleri.</p>
+    </div>
+  </section>
+
+  <!-- ===== Ücretsiz ===== -->
+  <section>
+    <div class="wrap">
+      <div class="free reveal">
+        <div class="big100 grad">2 SAAT</div>
+        <h2>her gün ücretsiz.</h2>
+        <p class="lead">LUMİNA'yı denemek için kart bilgisi, abonelik ya da taahhüt gerekmez. Her gün 2 saat boyunca canlı çeviriyi, profilleri ve ikinci ekranı kullan.</p>
+        <div class="checks">
+          <span><svg><use href="#i-check"/></svg>Günde 2 saat</span>
+          <span><svg><use href="#i-check"/></svg>Reklam yok</span>
+          <span><svg><use href="#i-check"/></svg>Abonelik zorunlu değil</span>
+          <span><svg><use href="#i-check"/></svg>Pro 550 ₺</span>
+          <span><svg><use href="#i-check"/></svg>Windows 10 / 11</span>
+        </div>
+        <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-down"/></svg>Windows için ücretsiz indir</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SSS ===== -->
+  <section id="sss">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <div class="eyebrow">Sık sorulan sorular</div>
+        <h2>Aklına takılanlar</h2>
+        <p>Hesap, ücretsiz kullanım ve Pro etkinleştirme hakkında en çok sorulanlar.</p>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>LUMİNA gerçekten ücretsiz mi?</summary>
+          <div class="ans"><p>Her gün 2 saat ücretsiz. İstersen bu süre dolduktan sonra LUMİNA Pro'yu uygulama içinden 550 ₺'ye etkinleştirip sınırsız kullanabilirsin. Reklam, gizli ücret veya otomatik yenileme yok.</p></div>
+        </details>
+        <details>
+          <summary>Pro'yu nasıl etkinleştiririm?</summary>
+          <div class="ans"><p>Uygulamadaki <b>LUMİNA Pro</b> ekranında <b>Satın al</b>'a bas. Shopier ödeme sayfası harici tarayıcıda açılır. Ödeme sonrası Shopier'in verdiği sipariş kodunu uygulamadaki doğrulama alanına gir; paket kalıcı olarak <b>Sınırsız</b> etkinleşir. Bu sitede satın alma düğmesi yoktur; satın alım yalnızca uygulama içinden yapılır.</p></div>
+        </details>
+        <details>
+          <summary>Pro paketi ne kadar?</summary>
+          <div class="ans"><p>LUMİNA Pro <b>550 ₺</b>'dir. Tek seferlik ödeme yaparsın; abonelik yenilemesi yoktur. Fiyat bilgisi bu sitede verilir ama satın alım yalnızca uygulama içinden yapılır.</p></div>
+        </details>
+        <details>
+          <summary>Hesap nasıl oluşturulur?</summary>
+          <div class="ans"><p>Uygulamada <b>Kayıt ol</b> sekmesine geç; kullanıcı adı, e-posta ve şifre belirle. Bundan sonra her açılışta aynı kullanıcı adı ve şifreyle giriş yaparsın. Hesabın yalnızca bu bilgisayarda saklanır.</p></div>
+        </details>
+        <details>
+          <summary>“Kitaplık hazırlanıyor” ekranı ne yapıyor?</summary>
+          <div class="ans"><p>İlk girişte LUMİNA sırasıyla kitaplığı, oyun profillerini, çeviri motorunu, dil paketlerini, OCR modülünü, altyazı stillerini ve ikinci ekranı hazırlar. Sekiz adım tamamlanınca seni kullanıcı adınla karşılar.</p></div>
+        </details>
+        <details>
+          <summary>Hangi oyunlarda çalışır?</summary>
+          <div class="ans"><p>Ekranda yazı gösteren hemen her oyunda. Oyunun kendisine yama kurulmaz; uygulama ekranı okur. Pencereli, kenarlıksız ve tam ekran oyunlar desteklenir.</p></div>
+        </details>
+        <details>
+          <summary>Altyazıyı ikinci ekranda, telefonda ya da TV'de görebilir miyim?</summary>
+          <div class="ans"><p>Evet. İkinci Ekran bölümündeki QR kodu okutman yeter: çeviriler siyah bir tarayıcı sayfasında anında görünür. Ayrı monitörde ya da kasa ekranında da gösterebilirsin.</p></div>
+        </details>
+        <details>
+          <summary>İnternet gerekiyor mu?</summary>
+          <div class="ans"><p>Ekrandan yazı okuma tamamen yereldir. Çeviri için ücretsiz MyMemory servisi kullanıldığından internet gerekir. Hesap, profiller ve tercihler cihazında saklanır.</p></div>
+        </details>
+        <details>
+          <summary>Windows “bilgisayarınızı korudu” uyarısı veriyor, ne yapmalıyım?</summary>
+          <div class="ans"><p>Uygulama yeni olduğu ve henüz ücretli bir dijital imza taşımadığı için Windows bu uyarıyı gösterir. <b>Ek bilgi → Yine de çalıştır</b>'a basman yeterli.</p></div>
+        </details>
+        <details>
+          <summary>Güncellemeleri nereden alırım?</summary>
+          <div class="ans"><p>Yeni sürümleri LUMİNA sitesinden indirebilirsin. Uygulama arka planda izinsiz dosya indirmez; mevcut sürümünü sen güncelleyene kadar korur.</p></div>
+        </details>
+        <details>
+          <summary>Verilerim nerede tutuluyor?</summary>
+          <div class="ans"><p>Kullanıcı adı, e-posta, şifre özeti, profiller, yamalar ve tercihler yalnızca bu bilgisayarda saklanır. Bulut senkronizasyonu veya üçüncü taraf hesap bağlantısı yoktur.</p></div>
+        </details>
+        <details>
+          <summary>Bilgisayarım yeterli mi?</summary>
+          <div class="ans"><p>Windows 10 ya da 11 (64 bit) yeterli. OCR Windows'un yerleşik motoruyla çalışır; ekran kartı zorunlu değildir.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== İndir ===== -->
+  <section id="indir" class="download">
+    <div class="wrap">
+      <img class="logo reveal" src="/assets/img/logo.png" width="108" height="108" alt="LUMİNA simgesi">
+      <h2 class="reveal">Bir sonraki oyununu<br><span class="grad">Türkçe</span> oyna.</h2>
+      <div class="cta reveal">
+        <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-win"/></svg>Windows için ücretsiz indir</a>
+      </div>
+      <div class="reqs reveal"><span>Windows 10 / 11 · 64 bit</span><span>~90 MB</span><span>Günde 2 saat ücretsiz</span><span>Pro 550 ₺ · uygulama içinden</span></div>
+      <p class="smartscreen reveal">Kurulum dosyası LUMİNA sunucusundan indirilir. Windows “bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>'a bas. İlk açılışta hesabını oluştur, kitaplığın hazırlanırken bekle ve oyununa dön.</p>
+    </div>
+  </section>
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div class="footer__brand">
-        <a class="brand" href="#anasayfa" aria-label="LUMİNA ana sayfa">
-          <svg class="wordmark" viewBox="0 0 220 78" role="img" aria-label="LUMİNA">
-            <use href="#brandWordmarkFlat"/>
-          </svg>
-        </a>
-        <p>Oyunların dilini değiştiren modern çeviri katmanı. Windows'ta çalışır; görüntü cihazda işlenir, oyunun akışı bozulmaz.</p>
-        <div class="footer__social">
-          <a href="https://luminatranslator.onrender.com/" target="_blank" rel="noopener" aria-label="LUMİNA web sitesi">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
-          </a>
-          <a href="https://x.com/luminaceviri" target="_blank" rel="noopener" aria-label="LUMİNA X hesabı">
-            <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg>
-          </a>
-          <a href="https://www.shopier.com/platool/49624023" target="_blank" rel="noopener" aria-label="LUMİNA Shopier mağazası">
-            <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <nav class="footer__col" aria-label="Site">
-        <h4>Site</h4>
-        <a href="#anasayfa">Ana Sayfa</a>
-        <a href="#ozellikler">Özellikler</a>
-        <a href="#canli-ceviri">Canlı Çeviri</a>
-        <a href="#ekranlar">Ekranlar</a>
-        <a href="#indir">İndir</a>
-        <a href="#sss">SSS</a>
-      </nav>
-
-      <nav class="footer__col" aria-label="Ürün">
-        <h4>Ürün</h4>
-        <a href="#indir">Windows sürümü</a>
-        <a href="#cihazlar">İkinci ekran</a>
-        <a href="#ozellikler">Oyun profilleri</a>
-        <a href="#ozellikler">Yama kütüphanesi</a>
-        <a href="#planlar">LUMİNA Pro</a>
-      </nav>
-
-      <nav class="footer__col" aria-label="Yardım">
-        <h4>Yardım</h4>
-        <a href="#kurulum">Kurulum rehberi</a>
-        <a href="#sss">Sıkça sorulan sorular</a>
-        <a href="mailto:steamixgame@yandex.com">İletişim</a>
-      </nav>
-    </div>
-
-    <div class="footer__bottom">
-      <div class="footer__copy">
-        <span class="cmark" aria-hidden="true">C</span>
-        <p>© <strong>RENDIR MEDİA 2027</strong> — TÜM HAKLARI SAKLIDIR</p>
-      </div>
-      <p class="footer__note">LUMİNA bağımsız bir oyun çeviri aracıdır. Oyun içerikleri ve telif hakları ilgili sahiplerine aittir. Ekran görüntüleri yalnızca cihazda işlenir.</p>
-    </div>
+<footer>
+  <div class="wrap">
+    <div>LUMİNA, <b>RENDIR MEDİA</b> tarafından oyun tutkunları için geliştirilir.</div>
+    <nav>
+      <a href="#fiyatlandirma">Fiyatlandırma</a>
+      <a href="mailto:steamixgame@yandex.com">İletişim</a>
+      <a href="https://x.com/luminaceviri" target="_blank" rel="noopener">X</a>
+    </nav>
+    <div class="legal">© RENDIR MEDİA 2027 — TÜM HAKLARI SAKLIDIR</div>
   </div>
 </footer>
 
-<button class="totop" id="toTop" aria-label="Yukarı çık">
-  <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
-</button>
-
-<script src="assets/js/main.js?v=1.0.0" defer></script>
+<script src="/assets/js/site.js?v=1.2.1" defer></script>
 </body>
 </html>
