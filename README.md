@@ -1,35 +1,36 @@
-# NOTFLİX — Tanıtım Sitesi
+# LUMİNA — Tanıtım Sitesi
 
-Modern, mobil uyumlu tek sayfalık tanıtım sitesi. Uygulamanın kendi renk paletinden
-(`Theme.kt`) alınmış kırmızı-merkezli koyu tema kullanır.
+LUMİNA masaüstü uygulamasının tek sayfalık tanıtım sitesi. Koyu tema, kumanda/oyun odaklı
+arayüz ve uygulamanın gerçek ekran görüntüleri kullanılır.
 
 ## Yapı
 
 ```
-index.html              # tek sayfa (hero, slider, özellikler, adımlar, indir, SSS, footer)
+index.html              # tek sayfa (hero, özellikler, canlı çeviri, ekranlar, planlar, indir, SSS)
 assets/css/styles.css   # tasarım sistemi + responsive
-assets/js/main.js       # slider, akordiyon, scroll spy, reveal animasyonları
-assets/img/logo.svg     # marka logosu
+assets/js/main.js       # splash, menü, scroll spy, reveal, SSS
+assets/img/app/         # uygulamadan alınan ekran görüntüleri
+assets/img/logo.svg     # LUMİNA logosu
 assets/img/favicon.svg  # favicon
-render.yaml             # Render Static Site blueprint (publish path: kök)
+server.js               # statik sunucu + Windows setup indirme akışı
+render.yaml             # Render web servisi
 robots.txt / sitemap.xml
 ```
 
 ## Deploy (Render)
 
-1. Render'da **New → Static Site** → repo: `steamixtvlive/steamixtvlive`
-2. **Publish path**: `.` (kök klasör) — `build command` boş bırakılabilir.
-   Alternatif olarak repodaki `render.yaml` blueprint'i kullanılabilir.
-3. Site adresi: `https://notflixlive.onrender.com`
+`steamixtvlive/steamixtvlive` deposu Render'daki `luminatranslator` servisine bağlıdır.
+`main` dalına push yapıldığında site otomatik yeniden deploy edilir.
 
-Git'e push yapıldığında Render otomatik yeniden deploy eder.
+- Site: `https://luminatranslator.onrender.com`
+- Start: `node server.js`
+- Build: `npm install`
 
-## İndirme bağlantıları
+## İndirme
 
-- Site adresi: `https://notflixlive.onrender.com`
-- İndirme bölümü: `https://notflixlive.onrender.com/#indir`
-- Android / Android TV (APK):
-  `https://www.dropbox.com/scl/fi/v4fkjh9hf1rqvv7twls50/notflix.apk?rlkey=hbtfqitdl57zykf9jfu6i27xp&st=noeu08rr&dl=1`
+`/indir/windows` adresi, Windows setup dosyasını sunucu tarafında `LUM-NA` deposunun
+son sürümünden çeker. Tarayıcı adres çubuğunda GitHub adresi görünmez; dosya
+`Lumina-Setup-1.0.0.exe` adıyla indirilir.
 
 ## Marka
 

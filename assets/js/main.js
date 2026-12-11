@@ -1,5 +1,5 @@
-/* =========================================================
-   NOTFLİX — Landing Site · JS (v1.0.21)
+﻿/* =========================================================
+   LUMİNA — Landing Site · JS (v1.0.0)
    ========================================================= */
 (function () {
   'use strict';
@@ -76,7 +76,7 @@
   }
 
   /* ---------- scroll spy ---------- */
-  var sections = ['anasayfa', 'ozellikler', 'altyazi', 'cihazlar', 'kurulum', 'indir', 'sss']
+  var sections = ['anasayfa', 'ozellikler', 'canli-ceviri', 'ekranlar', 'planlar', 'sss']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var navAnchors = $$('.nav__link');

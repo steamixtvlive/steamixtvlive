@@ -1,4 +1,4 @@
-// NOTFLİX tanıtım sitesi — basit statik derleyici.
+// LUMİNA tanıtım sitesi — basit statik derleyici.
 // Render/Netlify gibi platformlarda "build" komutu olarak kullanılır:
 // site dosyalarını dist/ klasörüne kopyalar.
 const fs = require('fs');
@@ -21,4 +21,4 @@ if (fs.existsSync(assets)) {
   fs.cpSync(assets, path.join(out, 'assets'), { recursive: true });
 }
 
-console.log('NOTFLİX sitesi dist/ klasörüne hazırlandı.');
+console.log('LUMİNA sitesi dist/ klasörüne hazırlandı.');

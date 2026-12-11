@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: notflixplay
+    name: luminatranslator
     env: node
     buildCommand: npm install
     startCommand: node server.js
