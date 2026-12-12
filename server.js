@@ -114,12 +114,25 @@ function normalizeOrderCode(value) {
     .replace(/[\s-]+/g, '');
 }
 
+const SHOPIER_PAID_STATUSES = new Set(['2', 'completed', 'paid', 'success', 'fulfilled']);
+
 function isPaidShopierOrder(order) {
   if (!order || typeof order !== 'object') return false;
-  if (String(order.paymentStatus || '').toLowerCase() !== 'paid') return false;
+  const paymentStatus = String(order.paymentStatus || '').toLowerCase();
+  if (paymentStatus && paymentStatus !== 'paid') return false;
+  const status = String(order.status || '').toLowerCase();
+  const paidByStatus = SHOPIER_PAID_STATUSES.has(status) || order.is_paid === true;
+  if (!paymentStatus && !paidByStatus) return false;
   if (Array.isArray(order.refunds) && order.refunds.length > 0) return false;
   if (Array.isArray(order.returns) && order.returns.length > 0) return false;
   return true;
+}
+
+function shopierOrderMatchesCode(order, code) {
+  if (!order || typeof order !== 'object') return false;
+  return [order.id, order.orderId, order.platform_order_id, order.platformOrderId].some(
+    (value) => String(value || '').trim() === code
+  );
 }
 
 function isLuminaShopierOrder(order) {
@@ -138,25 +151,52 @@ async function shopierOrderLookup(code) {
   const orderId = normalizeOrderCode(code);
   if (!/^\d{5,24}$/.test(orderId)) return { state: 'invalid-format' };
 
-  let response;
+  const headers = {
+    Authorization: `Bearer ${SHOPIER_API_TOKEN}`,
+    Accept: 'application/json'
+  };
+  let order = null;
+
   try {
-    response = await fetch(`${SHOPIER_API_BASE}/orders/${encodeURIComponent(orderId)}`, {
-      headers: {
-        Authorization: `Bearer ${SHOPIER_API_TOKEN}`,
-        Accept: 'application/json'
-      },
+    const single = await fetch(`${SHOPIER_API_BASE}/orders/${encodeURIComponent(orderId)}`, {
+      headers,
       signal: AbortSignal.timeout(12_000)
     });
+    if (single.ok) {
+      order = await single.json().catch(() => null);
+    } else if (single.status === 401 || single.status === 403) {
+      return { state: 'auth-error' };
+    } else if (single.status !== 404 && single.status !== 400) {
+      return { state: 'upstream-error' };
+    }
   } catch {
     return { state: 'upstream-error' };
   }
 
-  if (response.status === 404) return { state: 'not-found' };
-  if (response.status === 401 || response.status === 403) return { state: 'auth-error' };
-  if (!response.ok) return { state: 'upstream-error' };
+  // Tekil sorgu bulamazsa referans sistemdeki gibi sipariş listesinden
+  // orderId / platform_order_id alanlarıyla eşleştir.
+  if (!order) {
+    try {
+      const listResponse = await fetch(`${SHOPIER_API_BASE}/orders`, {
+        headers,
+        signal: AbortSignal.timeout(12_000)
+      });
+      if (listResponse.status === 401 || listResponse.status === 403) {
+        return { state: 'auth-error' };
+      }
+      if (!listResponse.ok) return { state: 'upstream-error' };
+      const listData = await listResponse.json().catch(() => null);
+      const list = Array.isArray(listData)
+        ? listData
+        : (listData && (listData.data || listData.items)) || [];
+      order = list.find((item) => shopierOrderMatchesCode(item, orderId)) || null;
+    } catch {
+      return { state: 'upstream-error' };
+    }
+  }
 
-  const order = await response.json().catch(() => null);
-  if (!order || typeof order !== 'object') return { state: 'upstream-error' };
+  if (!order || typeof order !== 'object') return { state: 'not-found' };
+  if (!shopierOrderMatchesCode(order, orderId)) return { state: 'not-found' };
   if (!isPaidShopierOrder(order)) return { state: 'not-paid' };
   if (!isLuminaShopierOrder(order)) return { state: 'wrong-product' };
   return { state: 'valid', order };
