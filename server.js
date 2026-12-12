@@ -32,7 +32,7 @@ try {
 
 // Setup dosyası, LUMİNA deposunun son sürümünden sunucu tarafında çekilir.
 // Tarayıcı adres çubuğunda yalnızca site adresi görünür; GitHub adresi gösterilmez.
-const WINDOWS_ASSET = 'lumina setup.exe';
+const WINDOWS_ASSET = 'lumina.setup.exe';
 const WINDOWS_SOURCE =
   process.env.WINDOWS_DOWNLOAD_URL ||
   'https://github.com/steamixtvlive/LUM-NA/releases/latest/download/' +
