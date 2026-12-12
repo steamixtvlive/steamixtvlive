@@ -32,13 +32,13 @@ try {
 
 // Setup dosyası, LUMİNA deposunun son sürümünden sunucu tarafında çekilir.
 // Tarayıcı adres çubuğunda yalnızca site adresi görünür; GitHub adresi gösterilmez.
-const WINDOWS_ASSET = 'LUMINA-Setup-1.0.0.exe';
+const WINDOWS_ASSET = 'lumina setup.exe';
 const WINDOWS_SOURCE =
   process.env.WINDOWS_DOWNLOAD_URL ||
   'https://github.com/steamixtvlive/LUM-NA/releases/latest/download/' +
     encodeURIComponent(WINDOWS_ASSET);
-const WINDOWS_FILENAME = 'LUMINA Setup 1.0.0.exe';
-const WINDOWS_FILENAME_UTF8 = 'LUMİNA Setup 1.0.0.exe';
+const WINDOWS_FILENAME = 'lumina setup.exe';
+const WINDOWS_FILENAME_UTF8 = 'lumina setup.exe';
 
 // Shopier sipariş numaraları, Shopier API'si üzerinden sunucuda doğrulanır.
 // Token önce Render ortam değişkeninden okunur; yoksa aşağıdaki yedek kullanılır.
