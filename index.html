@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261208">
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261212">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/InStock"},"featureList":["Ekrandaki yazıyı OCR ile okuma","Anında Türkçe altyazı","PC + PS5 Remote Play","Hazır yama kütüphanesi","İkinci ekran","Her gün 2 saat ücretsiz kullanım"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/LimitedAvailability"},"featureList":["Ekrandaki yazıyı OCR ile okuma","Anında Türkçe altyazı","PC + PS5 Remote Play","Hazır yama kütüphanesi","İkinci ekran","Her gün 2 saat ücretsiz kullanım"]}
 </script>
 </head>
 <body>
@@ -45,6 +45,7 @@
     <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
     <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="m8 12.5 2.6 2.5L16 9.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.1-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5.1"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></symbol>
   </defs>
 </svg>
@@ -226,10 +227,23 @@
         <h2>Tek ödeme.<br><span class="grad">Kalıcı Sınırsız.</span></h2>
         <p>LUMİNA Pro tek seferlik 550 ₺'dir. Bu bölüm yalnızca bilgilendirme amaçlıdır; bu sitede satın alma düğmesi yoktur.</p>
       </div>
-      <div class="free reveal">
-        <div class="big100 grad">550 ₺</div>
-        <h2>tek seferlik. Kalıcı Sınırsız.</h2>
-        <p class="lead">Her gün 2 saat ücretsiz kullan. Daha fazlası için LUMİNA Pro'yu uygulama içinden 550 ₺'ye etkinleştir; abonelik türün <b>Sınırsız</b> olur ve günlük süre sınırı kalkar.</p>
+      <div class="price-card reveal">
+        <div class="price-top">
+          <div class="price-name">
+            <span class="price-badge">Lansman fiyatı · Sınırlı kontenjan</span>
+            <h3>LUMİNA Pro</h3>
+            <p class="price-sub">Tek seferlik ödeme · abonelik yok</p>
+          </div>
+          <div class="price-amount">
+            <span class="price-num">550 ₺</span>
+            <span class="price-note">KDV dahil</span>
+          </div>
+        </div>
+        <div class="price-secure-bar">
+          <span class="price-secure-badge"><svg><use href="#i-shield"/></svg>Shopier ile güvenli ödeme</span>
+          <span class="price-secure-text">Kart bilgilerin LUMİNA'da saklanmaz; ödeme Shopier'in güvenli ödeme sayfasında tamamlanır.</span>
+        </div>
+        <p class="lead price-lead">Her gün 2 saat ücretsiz kullan. Daha fazlası için LUMİNA Pro'yu uygulama içinden etkinleştir; abonelik türün <b>Sınırsız</b> olur ve günlük süre sınırı kalkar.</p>
         <div class="checks">
           <span><svg><use href="#i-check"/></svg>Sınırsız canlı altyazı</span>
           <span><svg><use href="#i-check"/></svg>PC + PS5 Remote Play</span>
@@ -237,8 +251,12 @@
           <span><svg><use href="#i-check"/></svg>İkinci ekran</span>
           <span><svg><use href="#i-check"/></svg>Otomatik yenileme yok</span>
         </div>
+        <div class="price-limited">
+          <svg><use href="#i-check"/></svg>
+          <span><b>Lansman fiyatı.</b> Shopier satış kuralları gereği lansman satışları ve stoklar sınırlıdır. Kontenjan dolduğunda satışlar bir süreliğine durabilir.</span>
+        </div>
         <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-down"/></svg>Uygulamayı indir</a>
-        <p class="lead" style="margin-top:20px;font-size:15px">Not: Satın alım yalnızca LUMİNA uygulaması içinden yapılır. Uygulamada Satın al'a bas, Shopier sipariş kodunu gir; paket anında Sınırsız olarak açılır. Site üzerinden ödeme alınmaz; fiyata KDV dahildir.</p>
+        <p class="price-fine">Satın alım yalnızca LUMİNA uygulaması içinden yapılır. Uygulamada Satın al'a bas, Shopier sipariş kodunu gir; paket anında Sınırsız olarak açılır. Site üzerinden ödeme alınmaz.</p>
       </div>
     </div>
   </section>
@@ -357,7 +375,7 @@
         </details>
         <details>
           <summary>Pro paketi ne kadar?</summary>
-          <div class="ans"><p>LUMİNA Pro <b>550 ₺</b>'dir. Tek seferlik ödeme yaparsın; abonelik yenilemesi yoktur. Fiyat bilgisi bu sitede verilir ama satın alım yalnızca uygulama içinden yapılır.</p></div>
+          <div class="ans"><p>LUMİNA Pro lansman döneminde <b>550 ₺</b>'dir. Tek seferlik ödeme yaparsın; abonelik yenilemesi yoktur. Shopier satış kuralları gereği lansman satışları ve stoklar sınırlıdır; kontenjan dolduğunda satışlar bir süreliğine durabilir. Fiyat bilgisi bu sitede verilir ama satın alım yalnızca uygulama içinden yapılır.</p></div>
         </details>
         <details>
           <summary>Hesap nasıl oluşturulur?</summary>
