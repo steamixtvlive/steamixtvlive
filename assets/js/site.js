@@ -95,20 +95,54 @@
     show();
   }
 
-  // Ekran görüntüsü sekmeleri
-  const tabs = document.querySelectorAll('.tabs button');
-  const imgs = document.querySelectorAll('#gallery img');
+  // Uygulama ekranları slaytı
+  const stage = document.getElementById('gallery');
+  const imgs = stage ? Array.from(stage.querySelectorAll('img')) : [];
   const cap = document.getElementById('galleryCap');
+  const shotTitle = document.getElementById('showcaseTitle');
+  const counter = document.getElementById('showcaseCount');
+  const dotsWrap = document.getElementById('showcaseDots');
+  const pad = n => String(n).padStart(2, '0');
   let current = 0, timer;
-  const select = i => {
-    current = i;
-    tabs.forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); });
-    imgs.forEach((im, j) => im.classList.toggle('on', j === i));
-    cap.textContent = imgs[i].dataset.cap;
+  const dots = [];
+  const apply = i => {
+    current = (i + imgs.length) % imgs.length;
+    imgs.forEach((im, j) => im.classList.toggle('on', j === current));
+    if (cap) cap.textContent = imgs[current].dataset.cap || '';
+    if (shotTitle) shotTitle.textContent = imgs[current].alt || '';
+    if (counter) counter.textContent = `${pad(current + 1)} / ${pad(imgs.length)}`;
+    dots.forEach((d, j) => { d.classList.toggle('on', j === current); d.setAttribute('aria-selected', String(j === current)); });
   };
-  const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => select((current + 1) % imgs.length), 5500); };
-  tabs.forEach((b, i) => b.addEventListener('click', () => { select(i); auto(); }));
-  auto();
+  const auto = () => {
+    clearInterval(timer);
+    if (!reduce && !document.hidden && imgs.length > 1) timer = setInterval(() => apply(current + 1), 3500);
+  };
+  const select = i => { apply(i); auto(); };
+  if (stage && imgs.length) {
+    imgs.forEach((im, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'showcase-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', im.alt);
+      dot.addEventListener('click', () => select(i));
+      dotsWrap?.append(dot);
+      dots.push(dot);
+    });
+    document.getElementById('showcasePrev')?.addEventListener('click', () => select(current - 1));
+    document.getElementById('showcaseNext')?.addEventListener('click', () => select(current + 1));
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1); }
+    });
+    stage.addEventListener('mouseenter', () => clearInterval(timer));
+    stage.addEventListener('mouseleave', auto);
+    stage.addEventListener('focusin', () => clearInterval(timer));
+    stage.addEventListener('focusout', auto);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else auto(); });
+    apply(0);
+    auto();
+  }
 
   // Galeri: tıklayınca tam boyut
   const openBox = src => {
@@ -126,7 +160,6 @@
     if (im.complete) center(); else im.addEventListener('load', center);
     requestAnimationFrame(() => box.classList.add('on'));
   };
-  document.getElementById('gallery')?.addEventListener('click', () => openBox(imgs[current].src));
   document.querySelectorAll('#heroWindow img, .theme-row img').forEach(img => {
     img.style.cursor = 'zoom-in';
     img.addEventListener('click', () => openBox(img.currentSrc || img.src));
