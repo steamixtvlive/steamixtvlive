@@ -1,6 +1,7 @@
 // LUMİNA — site etkileşimleri
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mobile = matchMedia('(max-width: 760px)').matches;
 
   // Menü: kaydırınca alt çizgi
   const nav = document.getElementById('nav');
@@ -85,12 +86,12 @@
       const body = document.createElement('span');
       const caret = document.createElement('span'); caret.className = 'caret';
       tr.append(w, body, caret);
-      if (reduce) { body.textContent = t; }
+      if (reduce || mobile) { body.textContent = t; }
       else {
         await new Promise(r => setTimeout(r, 380));
         for (const ch of t) { body.textContent += ch; await new Promise(r => setTimeout(r, 18)); }
       }
-      setTimeout(show, 3200);
+      setTimeout(show, mobile ? 4400 : 3200);
     };
     show();
   }
@@ -119,7 +120,7 @@
   };
   const auto = () => {
     clearInterval(timer);
-    if (!reduce && !document.hidden && imgs.length > 1) timer = setInterval(() => apply(current + 1), 3500);
+    if (!reduce && !mobile && !document.hidden && imgs.length > 1) timer = setInterval(() => apply(current + 1), 3500);
   };
   const select = i => { apply(i); auto(); };
   if (stage && imgs.length) {
@@ -217,8 +218,11 @@
       io.observe(cmp);
       const period = 10000, t0 = performance.now();
       const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      let lastPaint = 0;
       const frame = t => {
-        if (visible && t > pauseUntil) {
+        // Telefonda ağır clip-path boyamasını ~22 fps'e düşür; masaüstü aynı kalır.
+        if (visible && t > pauseUntil && (!mobile || t - lastPaint > 45)) {
+          lastPaint = t;
           const k = ((t - t0) % period) / period;
           let v;
           if (k < .12) v = 85;

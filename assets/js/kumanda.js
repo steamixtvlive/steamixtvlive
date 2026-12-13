@@ -4,6 +4,8 @@
 (() => {
   const host = document.getElementById('kumanda');
   if (!host) return;
+  // Telefonda 3B katmanlı arka plan kumandası kapalı: mobil GPU'da görüntü bozulmasını önler.
+  if (matchMedia('(max-width: 760px)').matches) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NS = 'http://www.w3.org/2000/svg';
   const VB = '0 0 600 420';
