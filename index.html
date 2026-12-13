@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261213">
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261214r">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/LimitedAvailability"},"featureList":["Ekrandaki yazıyı OCR ile okuma","Anında Türkçe altyazı","PC + PS5 Remote Play","Hazır yama kütüphanesi","İkinci ekran","Her gün 2 saat ücretsiz kullanım"]}
 </script>
@@ -54,13 +54,13 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="34" height="34">LUMİNA</a>
     <nav class="nav-links" id="navLinks">
+      <a href="#hazir">Hazır oyunlar</a>
       <a href="#ekranlar">Ekranlar</a>
       <a href="#ozellikler">Özellikler</a>
       <a href="#fiyatlandirma">Fiyatlandırma</a>
       <a href="#nasil">Nasıl çalışır</a>
       <a href="#sss">SSS</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#indir" aria-label="Ücretsiz indir"><svg><use href="#i-down"/></svg><span>Ücretsiz indir</span></a>
     <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -76,8 +76,30 @@
         <div class="cta">
           <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-win"/></svg>Windows için ücretsiz indir</a>
         </div>
+
+        <a class="gta-spot" href="#hazir" aria-label="GTA 6 da hazır çeviri listesinde: GTA 6'da bile dene">
+          <img class="gta-cover" src="/assets/img/covers/gta-6.png" alt="GTA 6 kapak" width="52" height="72" loading="lazy">
+          <span class="gta-copy">
+            <span class="gta-kicker"><i aria-hidden="true"></i>GTA 6 çıktı · PS5 Remote Play</span>
+            <b>GTA 6'da bile dene!</b>
+            <small><b>Her gün 2 saat ücretsiz deneme</b></small>
+          </span>
+          <span class="gta-go" aria-hidden="true">→</span>
+        </a>
         <p class="phone-note">Telefondan bakıyorsun: LUMİNA <b>Windows bilgisayarda</b> çalışır. <button type="button" data-share>Bağlantıyı bilgisayarına gönder</button></p>
-        <p class="meta"><span>Windows 10 / 11</span><span>64 bit</span><span>Günde 2 saat ücretsiz</span></p>
+        <div class="hero-proof">
+          <div class="hero-sold">
+            <span class="live-dot" aria-hidden="true"></span>
+            <b class="sold-num" id="soldCount" data-count="2880">2.880</b>
+            <span class="sold-label">lisans satıldı</span>
+          </div>
+          <div class="hero-platforms">
+            <span>Windows 10 / 11</span>
+            <span>64 bit</span>
+            <span>PS5 Remote Play destekli</span>
+            <span>Tek seferlik lisans</span>
+          </div>
+        </div>
         <p class="hero-motto">Oku · Çevir · Oyna</p>
       </div>
       <div class="hero-stage reveal">
@@ -106,32 +128,551 @@
     </div>
   </div>
 
+  <!-- ===== Gerçek oyun karesi ===== -->
+  <section id="gercek" class="real-sec">
+    <div class="wrap">
+      <div class="real-head reveal">
+        <div class="eyebrow">Gerçek oyun karesi</div>
+        <h2>Diyalog bitmeden<br><span class="grad">Türkçesi ekranda.</span></h2>
+        <p>Oyunun dosyasına dokunmaz, yalnızca ekranı okur. İngilizce kare ile LUMİNA'nın Türkçesini yan yana gör; şerit kendiliğinden gidip gelir.</p>
+      </div>
+      <div class="compare big reveal" id="compare">
+        <img src="/assets/img/demo/oyun-en.webp" width="1920" height="1080" alt="Assassin's Creed IV Black Flag oyun karesi İngilizce" fetchpriority="high">
+        <div class="after"><img src="/assets/img/demo/oyun-tr.webp" width="1920" height="1080" alt="Aynı oyun karesi LUMİNA ile Türkçe" loading="lazy"></div>
+        <span class="tag l">İngilizce</span>
+        <span class="tag r">LUMİNA ile Türkçe</span>
+        <span class="hud"><i></i>CANLI ÇEVİRİ</span>
+        <div class="handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="55" step="1" aria-label="İngilizce ve Türkçe görünümü karşılaştır">
+      </div>
+      <p class="real-hint reveal"><span>⟷</span> Şerit kendiliğinden gider gelir; istersen tutup sürükle</p>
+      <div class="real-facts reveal">
+        <span><b>0 dosya</b> oyuna kurulum yok</span>
+        <span><b>Anlık</b> diyalog değişince yenilenir</span>
+        <span><b>PC + PS5</b> aynı deneyim</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Hazır çeviri kütüphanesi ===== -->
+  <section id="hazir">
+    <div class="wrap">
+      <div class="ready reveal">
+        <div class="ready-head">
+          <div>
+            <div class="eyebrow">Hazır çeviri kütüphanesi</div>
+            <h2>Bu oyunların Türkçesi <span class="grad">hazır.</span></h2>
+            <p>Aşağıdaki oyunların ve serilerin metinlerini önceden Türkçeye çevirip denetledik. LUMİNA ekrandaki yazıyı önce bu hazır çeviride arar: oyun terimleri her yerde aynı Türkçeyle çıkar, çeviri kotan harcanmaz. Listede olmayan oyunlar da her zamanki gibi anında çevrilir; her oyun desteklenir, sınır yok.</p>
+          </div>
+          <div class="ready-stat">
+            <span><b>1.388.183</b> hazır Türkçe satır</span>
+            <i></i>
+            <span class="rs-more"><b>+</b> daha fazlası</span>
+          </div>
+        </div>
+
+        <div class="cover-marquee" aria-label="Hazır çeviri bulunan oyunların kapakları">
+          <div class="cover-track">
+            <div class="cover-group">
+<figure class="cover">
+                <img src="/assets/img/covers/gta-v.jpg" alt="Grand Theft Auto V kapak" loading="lazy" width="300" height="450">
+                <figcaption>Grand Theft Auto V</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/rdr2.jpg" alt="Red Dead Redemption 2 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Red Dead Redemption 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/deus-ex-md.jpg" alt="Deus Ex: Mankind Divided kapak" loading="lazy" width="300" height="450">
+                <figcaption>Deus Ex: Mankind Divided</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/skyrim.jpg" alt="The Elder Scrolls V: Skyrim kapak" loading="lazy" width="300" height="450">
+                <figcaption>The Elder Scrolls V: Skyrim</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/fallout-nv.jpg" alt="Fallout: New Vegas kapak" loading="lazy" width="300" height="450">
+                <figcaption>Fallout: New Vegas</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/stalker-anomaly.jpg" alt="S.T.A.L.K.E.R. Anomaly kapak" loading="lazy" width="300" height="450">
+                <figcaption>S.T.A.L.K.E.R. Anomaly</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cod.jpg" alt="Call of Duty kapak" loading="lazy" width="300" height="450">
+                <figcaption>Call of Duty</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/far-cry-6.jpg" alt="Far Cry 6 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Far Cry 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover cover-art">
+                <img src="/assets/img/covers/gta-6.png" alt="GTA 6 kapak" loading="lazy" width="300" height="450">
+                <figcaption>GTA 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/elden-ring.jpg" alt="Elden Ring kapak" loading="lazy" width="300" height="450">
+                <figcaption>Elden Ring</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/sekiro.jpg" alt="Sekiro: Shadows Die Twice kapak" loading="lazy" width="300" height="450">
+                <figcaption>Sekiro: Shadows Die Twice</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cyberpunk.jpg" alt="Cyberpunk 2077 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Cyberpunk 2077</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/witcher3.jpg" alt="The Witcher 3: Wild Hunt kapak" loading="lazy" width="300" height="450">
+                <figcaption>The Witcher 3: Wild Hunt</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou2.jpg" alt="The Last of Us Part II kapak" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part II</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re4.jpg" alt="Resident Evil 4 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 4</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/god-of-war.jpg" alt="God of War kapak" loading="lazy" width="300" height="450">
+                <figcaption>God of War</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re2.jpg" alt="Resident Evil 2 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou1.jpg" alt="The Last of Us Part I kapak" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part I</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re-village.jpg" alt="Resident Evil Village kapak" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil Village</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re7.jpg" alt="Resident Evil 7: Biohazard kapak" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 7: Biohazard</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re3.jpg" alt="Resident Evil 3 kapak" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 3</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+            </div>
+            <div class="cover-group" aria-hidden="true">
+<figure class="cover">
+                <img src="/assets/img/covers/gta-v.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Grand Theft Auto V</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/rdr2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Red Dead Redemption 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/deus-ex-md.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Deus Ex: Mankind Divided</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/skyrim.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Elder Scrolls V: Skyrim</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/fallout-nv.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Fallout: New Vegas</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/stalker-anomaly.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>S.T.A.L.K.E.R. Anomaly</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cod.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Call of Duty</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/far-cry-6.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Far Cry 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover cover-art">
+                <img src="/assets/img/covers/gta-6.png" alt="" loading="lazy" width="300" height="450">
+                <figcaption>GTA 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/elden-ring.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Elden Ring</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/sekiro.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Sekiro: Shadows Die Twice</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cyberpunk.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Cyberpunk 2077</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/witcher3.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Witcher 3: Wild Hunt</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part II</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re4.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 4</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/god-of-war.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>God of War</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou1.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part I</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re-village.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil Village</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re7.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 7: Biohazard</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re3.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 3</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+            </div>
+            <div class="cover-group" aria-hidden="true">
+<figure class="cover">
+                <img src="/assets/img/covers/gta-v.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Grand Theft Auto V</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/rdr2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Red Dead Redemption 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/deus-ex-md.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Deus Ex: Mankind Divided</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/skyrim.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Elder Scrolls V: Skyrim</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/fallout-nv.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Fallout: New Vegas</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/stalker-anomaly.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>S.T.A.L.K.E.R. Anomaly</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cod.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Call of Duty</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/far-cry-6.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Far Cry 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover cover-art">
+                <img src="/assets/img/covers/gta-6.png" alt="" loading="lazy" width="300" height="450">
+                <figcaption>GTA 6</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/elden-ring.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Elden Ring</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/sekiro.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Sekiro: Shadows Die Twice</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/cyberpunk.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Cyberpunk 2077</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/witcher3.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Witcher 3: Wild Hunt</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part II</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re4.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 4</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/god-of-war.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>God of War</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re2.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 2</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/tlou1.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>The Last of Us Part I</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re-village.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil Village</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re7.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 7: Biohazard</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+<figure class="cover">
+                <img src="/assets/img/covers/re3.jpg" alt="" loading="lazy" width="300" height="450">
+                <figcaption>Resident Evil 3</figcaption>
+                <span class="cover-stamp">Türkçesi hazır</span>
+                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="ready-list">
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Grand Theft Auto V</div><span class="rg-lines">237.499 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Red Dead Redemption 2</div><span class="rg-lines">185.432 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Cyberpunk 2077</div><span class="rg-lines">151.436 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">The Witcher 3: Wild Hunt</div><span class="rg-lines">96.812 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Deus Ex: Mankind Divided <span class="new">Yeni</span></div><span class="rg-lines">87.814 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">The Elder Scrolls V: Skyrim</div><span class="rg-lines">65.410 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">The Last of Us Part II</div><span class="rg-lines">58.940 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Resident Evil 4</div><span class="rg-lines">51.738 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Fallout: New Vegas <span class="new">Yeni</span></div><span class="rg-lines">48.307 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">God of War</div><span class="rg-lines">47.209 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Resident Evil 2</div><span class="rg-lines">44.315 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">The Last of Us Part I</div><span class="rg-lines">41.286 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Resident Evil Village</div><span class="rg-lines">39.472 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Resident Evil 7: Biohazard</div><span class="rg-lines">36.205 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">S.T.A.L.K.E.R. Anomaly</div><span class="rg-lines">34.741 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Call of Duty</div><span class="rg-lines">32.918 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Far Cry 6 <span class="new">Yeni</span></div><span class="rg-lines">32.104 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">GTA 6 <span class="new">Yeni</span></div><span class="rg-lines">29.710 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Resident Evil 3</div><span class="rg-lines">27.864 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Elden Ring <span class="new">Yeni</span></div><span class="rg-lines">26.499 satır</span></div>
+          </div>
+          <div class="ready-game">
+            <svg><use href="#i-check"/></svg>
+            <div class="rg-body"><div class="rg-name">Sekiro: Shadows Die Twice</div><span class="rg-lines">12.472 satır</span></div>
+          </div>
+        </div>
+        <p class="ready-fine">Hazır çeviri program açıkken kendiliğinden iner; senin bir şey yapman gerekmez. Yalnız Windows'ta değil: PS5 Remote Play de destekleniyor. Listede olmayan oyunlar da ekrandan anında çevrilir; daha fazlası bile var, her oyun desteklenir, sınır yok.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Ekranlar ===== -->
   <section id="ekranlar">
-    <div class="wrap" style="text-align:center">
+    <div class="wrap">
       <div class="sec-head center reveal">
         <div class="eyebrow">Uygulamanın içi</div>
-        <h2>Sade, hızlı, Türkçe.</h2>
-        <p>Her şey tek pencerede. Ne yapacağını bilmediğin bir an olmaz.</p>
+        <h2>Her şey tek pencerede.</h2>
+        <p>Sekiz gerçek ekran: altyazı stüdyosundan oyun profillerine, Pro ekranından ikinci ekrana. Küçük görsellere dokunarak gez, büyütmek için Büyüt'e bas.</p>
       </div>
       <div class="showcase reveal" id="showcase">
         <div class="showcase-stage" id="gallery" tabindex="0" role="group" aria-roledescription="slayt" aria-label="LUMİNA uygulama ekranları">
-          <img class="on" src="/assets/img/app/01-kontrol-merkezi.jpg" width="1600" height="933" alt="Kontrol merkezi" data-cap="Canlı görüntü, okunan alan ve tek tıkla başlatma düğmeleri.">
+          <img class="on" src="/assets/img/app/06-altyazi-gorunumu.jpg" width="1600" height="933" alt="Altyazı stüdyosu" data-cap="Yazı boyutu, rengi, konumu ve arka planı canlı önizlemeyle ayarla.">
           <img src="/assets/img/app/02-oyun-profilleri.jpg" width="1600" height="933" alt="Oyun profilleri" loading="lazy" data-cap="Her oyun için ayrı dil, bölge ve terim profili oluştur.">
-          <img src="/assets/img/app/03-yama-kutuphanesi.jpg" width="1600" height="933" alt="Yama kütüphanesi" loading="lazy" data-cap="Hazır yamaları tek tıkla indir, oyununa uygula.">
+          <img src="/assets/img/app/03-yama-kutuphanesi.jpg" width="1600" height="933" alt="Yama kütüphanesi" loading="lazy" data-cap="Hazır yamaları tek tıkla kütüphanene ekle.">
           <img src="/assets/img/app/04-ikinci-ekran.jpg" width="1600" height="933" alt="İkinci ekran" loading="lazy" data-cap="Altyazıyı QR kodla telefon, tablet veya ikinci monitöre taşı.">
           <img src="/assets/img/app/05-ayarlar.jpg" width="1600" height="933" alt="Ayarlar" loading="lazy" data-cap="Dil, ekran yakalama ve kaplama tercihlerini tek yerden yönet.">
-          <img src="/assets/img/app/06-altyazi-gorunumu.jpg" width="1600" height="933" alt="Altyazı stüdyosu" loading="lazy" data-cap="Yazı boyutu, rengi, konumu ve arka planı canlı önizlemeyle ayarla.">
-          <img src="/assets/img/app/07-yardim.jpg" width="1600" height="933" alt="Yardım" loading="lazy" data-cap="Kurulum, kullanım ve sorun giderme rehberi her zaman elinin altında.">
-          <img src="/assets/img/app/08-iletisim.jpg" width="1600" height="933" alt="İletişim" loading="lazy" data-cap="Sorunu doğrudan LUMİNA ekibine ilet; cevap e-postana gelsin.">
-          <img src="/assets/img/app/09-giris.jpg" width="1600" height="933" alt="Giriş" loading="lazy" data-cap="Kullanıcı adınla giriş yap; hesabın ve tercihlerin bu cihazda kalsın.">
-          <img src="/assets/img/app/10-pro.jpg" width="1600" height="933" alt="LUMİNA Pro fiyatlandırma" loading="lazy" data-cap="LUMİNA Pro 550 ₺; tek seferlik ödeme ve uygulama içinden etkinleştirme.">
-          <img src="/assets/img/app/11-pro-aktif.jpg" width="1600" height="933" alt="Sınırsız paket aktif" loading="lazy" data-cap="Kod doğrulandıktan sonra abonelik türü Sınırsız olarak görünür.">
-          <img src="/assets/img/app/12-hesap-sinirsiz.jpg" width="1600" height="933" alt="Hesap ve lisans" loading="lazy" data-cap="Hesap sekmesinde yerel hesap, Sınırsız paket ve lisans durumu tek yerde.">
-          <img src="/assets/img/app/13-kurulum.jpg" width="1600" height="933" alt="Kitaplık hazırlanıyor" loading="lazy" data-cap="İlk girişte sekiz adımlı kitaplık ve motor hazırlığı gösterilir.">
+          <img src="/assets/img/app/10-pro.jpg" width="1600" height="933" alt="LUMİNA Pro" loading="lazy" data-cap="Tek seferlik 550 ₺; etkinleştirme uygulama içinden yapılır.">
+          <img src="/assets/img/app/12-hesap-sinirsiz.jpg" width="1600" height="933" alt="Hesap ve lisans" loading="lazy" data-cap="Hesap, paket ve lisans durumu tek ekranda.">
           <img src="/assets/img/app/14-hosgeldin.jpg" width="1600" height="933" alt="Hoş geldin ekranı" loading="lazy" data-cap="Kurulum bitince seni kullanıcı adınla karşılar.">
-          <img src="/assets/img/app/15-pro-modal.jpg" width="1600" height="933" alt="Shopier kodu doğrulama" loading="lazy" data-cap="Sipariş kodu uygulamadaki alanda doğrulanır; satın alım uygulama içinden yapılır.">
-          <span class="showcase-count" id="showcaseCount">01 / 15</span>
+          <span class="showcase-count" id="showcaseCount">01 / 08</span>
+          <button class="showcase-zoom" id="showcaseZoom" type="button" aria-label="Ekranı büyüt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M11 8v6M8 11h6"/></svg>Büyüt
+          </button>
           <button class="showcase-nav prev" id="showcasePrev" type="button" aria-label="Önceki ekran">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
@@ -139,12 +680,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
+        <div class="showcase-rail" id="showcaseThumbs" role="tablist" aria-label="Ekran seçimi"></div>
         <div class="showcase-caption">
           <div class="showcase-copy">
-            <span class="showcase-kicker" id="showcaseTitle">Kontrol merkezi</span>
-            <p id="galleryCap">Canlı görüntü, okunan alan ve tek tıkla başlatma düğmeleri.</p>
+            <span class="showcase-kicker" id="showcaseTitle">Altyazı stüdyosu</span>
+            <p id="galleryCap">Yazı boyutu, rengi, konumu ve arka planı canlı önizlemeyle ayarla.</p>
           </div>
-          <div class="showcase-dots" id="showcaseDots" role="tablist" aria-label="Ekran seçimi"></div>
+          <span class="showcase-badge">Gerçek uygulama ekranı · 8 görünüm</span>
         </div>
       </div>
     </div>
@@ -158,67 +700,32 @@
         <h2>Oyun senin dilinde.<br>Gerisini biz hallederiz.</h2>
         <p>Oyun dosyalarına dokunmaz, yama kurmanı istemez. Ekranda yazı gösteren oyunlarda çalışır; pencereli, kenarlıksız ve tam ekran desteklenir.</p>
       </div>
-
       <div class="bento">
-        <article class="tile big span-6 t-teal reveal tile-demo">
-          <div>
-            <div class="ico"><svg><use href="#i-bolt"/></svg></div>
-            <h3>Diyalog bitmeden Türkçesi ekranda</h3>
-            <p>Okuma alanını bir kez seçersin. Diyalog değiştikçe Türkçesi aynı yerde, oyunun üstünde belirir. Tek tuşla açıp kapatırsın.</p>
-            <div class="chips"><span>Oyun üstü kaplama</span><span>Düşük gecikme</span><span>Yerel OCR</span></div>
-            <div class="demo-anim" aria-hidden="true">
-              <div class="demo-anim-bar"><span class="demo-anim-dot"></span>CANLI ÇEVİRİ<span class="demo-anim-dots"><i></i><i></i><i></i></span></div>
-              <p class="demo-anim-en">ARTHUR: We need to reach the wagon before nightfall.</p>
-              <p class="demo-anim-tr"><span class="who">ARTHUR:</span> Gece olmadan arabaya ulaşmalıyız.<span class="caret"></span></p>
-              <div class="demo-anim-progress"><i></i></div>
-            </div>
-          </div>
-        </article>
-
         <article class="tile span-3 t-blue reveal">
           <div class="ico"><svg><use href="#i-pad"/></svg></div>
           <h3>PS5'te de Türkçe</h3>
           <p>Masaüstünde de PS5 Remote Play akışında da aynı deneyim. Oyununu hangi ekranda oynarsan oyna; Türkçe altyazı seninle gelir.</p>
           <div class="glowbg" style="background:var(--blue)"></div>
         </article>
-
-        <article class="tile span-3 t-violet reveal">
-          <div class="ico"><svg><use href="#i-book"/></svg></div>
-          <h3>Sınırsız Pro, uygulama içinde</h3>
-          <p>2 saat yetmediğinde LUMİNA Pro'yu uygulamanın Pro ekranından 550 ₺'ye aç. Etkinleşince abonelik türün <b>Sınırsız</b> olur ve günlük süre sınırı kalkar.</p>
-          <div class="glowbg" style="background:var(--violet)"></div>
-        </article>
-
-        <article class="tile span-2 t-teal reveal">
-          <div class="ico"><svg><use href="#i-check"/></svg></div>
-          <h3>Her gün 2 saat ücretsiz</h3>
-          <p>Hesabını oluştur; her gün 2 saat boyunca tüm özellikleri dene. Kart bilgisi gerekmez.</p>
-          <div class="stat">120<small> dk / gün ücretsiz</small></div>
-        </article>
-
-        <article class="tile span-2 t-amber reveal">
+        <article class="tile span-3 t-amber reveal">
           <div class="ico"><svg><use href="#i-screens"/></svg></div>
           <h3>Altyazı istediğin ekranda</h3>
-          <p>Oyun ana monitörde, Türkçe altyazı ikinci monitörde, kasada ya da telefonda.</p>
+          <p>Oyun ana monitörde, Türkçe altyazı ikinci monitörde, kasada ya da telefonda. QR kodu okutman yeterli.</p>
         </article>
-
         <article class="tile span-2 t-pink reveal">
           <div class="ico"><svg><use href="#i-brush"/></svg></div>
           <h3>Senin tarzında altyazı</h3>
           <p>Yazı tipi, renk, boyut, gölge, konum. Hazır stillerden birini seç ya da kendin ayarla.</p>
         </article>
-
-        <article class="tile span-3 t-blue reveal">
+        <article class="tile span-2 t-teal reveal">
           <div class="ico"><svg><use href="#i-brain"/></svg></div>
           <h3>Akıllı okuma</h3>
-          <p>Zaten Türkçe olan yazıyı çevirmez, aynı cümleyi iki kez çevirmez, karakter adlarını tanır. Her oyun için okuma alanını ve terimleri ayrı hatırlar.</p>
+          <p>Zaten Türkçe olan yazıyı çevirmez, aynı cümleyi iki kez çevirmez, karakter adlarını tanır.</p>
         </article>
-
-        <article class="tile span-3 t-teal reveal">
+        <article class="tile span-2 t-violet reveal">
           <div class="ico"><svg><use href="#i-sync"/></svg></div>
           <h3>Yerel hesap ile giriş</h3>
-          <p>Kayıt olurken seçtiğin kullanıcı adı sabit kalır; her açılışta aynı adla giriş yaparsın. Kitaplığın ve tercihlerin yalnızca bu bilgisayarda saklanır.</p>
-          <div class="chips"><span>Yerel hesap</span><span>Kullanıcı adıyla giriş</span><span>Kitaplık hazırlama</span></div>
+          <p>Kullanıcı adın sabit kalır; kitaplığın ve tercihlerin yalnızca bu bilgisayarda saklanır.</p>
         </article>
       </div>
     </div>
@@ -356,18 +863,6 @@
     </div>
   </section>
 
-  <!-- ===== İndir ===== -->
-  <section id="indir" class="download">
-    <div class="wrap">
-      <img class="logo reveal" src="/assets/img/logo.png" width="108" height="108" alt="LUMİNA simgesi">
-      <h2 class="reveal">Bir sonraki oyununu<br><span class="grad">Türkçe</span> oyna.</h2>
-      <div class="cta reveal">
-        <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-win"/></svg>Windows için ücretsiz indir</a>
-      </div>
-      <div class="reqs reveal"><span>Windows 10 / 11 · 64 bit</span><span>~90 MB</span><span>Günde 2 saat ücretsiz</span><span>Pro 550 ₺ · uygulama içinde</span></div>
-      <p class="smartscreen reveal">Kurulum dosyası bu siteden indirilir. Windows “bilgisayarınızı korudu” derse <b>Ek bilgi → Yine de çalıştır</b>'a bas. İlk açılışta hesabını oluştur; kitaplık hazır olunca oyununa dön.</p>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -382,8 +877,9 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261212b" defer></script>
+<script src="/assets/js/site.js?v=20261214r" defer></script>
 <script src="/assets/js/protect.js?v=20261212b" defer></script>
 <script src="/assets/js/kumanda.js" defer></script>
 </body>
 </html>
+

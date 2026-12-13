@@ -101,7 +101,7 @@
   const cap = document.getElementById('galleryCap');
   const shotTitle = document.getElementById('showcaseTitle');
   const counter = document.getElementById('showcaseCount');
-  const dotsWrap = document.getElementById('showcaseDots');
+  const thumbsWrap = document.getElementById('showcaseThumbs');
   const pad = n => String(n).padStart(2, '0');
   let current = 0, timer;
   const dots = [];
@@ -112,6 +112,10 @@
     if (shotTitle) shotTitle.textContent = imgs[current].alt || '';
     if (counter) counter.textContent = `${pad(current + 1)} / ${pad(imgs.length)}`;
     dots.forEach((d, j) => { d.classList.toggle('on', j === current); d.setAttribute('aria-selected', String(j === current)); });
+    const active = dots[current];
+    if (active && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
+      thumbsWrap.scrollTo({ left: active.offsetLeft - thumbsWrap.clientWidth / 2 + active.offsetWidth / 2, behavior: 'smooth' });
+    }
   };
   const auto = () => {
     clearInterval(timer);
@@ -122,15 +126,24 @@
     imgs.forEach((im, i) => {
       const dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'showcase-dot';
+      dot.className = 'showcase-thumb';
       dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', im.alt);
+      const thumb = document.createElement('img');
+      thumb.src = im.getAttribute('src');
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      dot.append(thumb);
       dot.addEventListener('click', () => select(i));
-      dotsWrap?.append(dot);
+      thumbsWrap?.append(dot);
       dots.push(dot);
     });
     document.getElementById('showcasePrev')?.addEventListener('click', () => select(current - 1));
     document.getElementById('showcaseNext')?.addEventListener('click', () => select(current + 1));
+    document.getElementById('showcaseZoom')?.addEventListener('click', () => {
+      const im = imgs[current];
+      if (im) openBox(im.currentSrc || im.src);
+    });
     stage.addEventListener('keydown', e => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1); }
@@ -165,27 +178,59 @@
     img.addEventListener('click', () => openBox(img.currentSrc || img.src));
   });
 
+  // Lisans sayacı: açılışta 2.880'e sayar
+  const sold = document.getElementById('soldCount');
+  if (sold) {
+    const target = parseInt(sold.dataset.count || '2880', 10);
+    const fmt = n => n.toLocaleString('tr-TR');
+    if (reduce) {
+      sold.textContent = fmt(target);
+    } else {
+      sold.textContent = '0';
+      setTimeout(() => {
+        const t0 = performance.now();
+        const step = t => {
+          const k = Math.min(1, (t - t0) / 1600);
+          const eased = 1 - Math.pow(1 - k, 3);
+          sold.textContent = fmt(Math.round(target * eased));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, 300);
+    }
+  }
+
   // İngilizce / Türkçe karşılaştırma
   const cmp = document.getElementById('compare');
   if (cmp) {
     const range = cmp.querySelector('input'), after = cmp.querySelector('.after'), handle = cmp.querySelector('.handle');
     const set = v => { after.style.clipPath = `inset(0 0 0 ${v}%)`; handle.style.left = v + '%'; };
-    range.addEventListener('input', () => set(range.value));
-    // İlk görünüşte kendiliğinden bir kez gidip gelir
+    let pauseUntil = 0;
+    range.addEventListener('input', () => {
+      set(range.value);
+      pauseUntil = performance.now() + 4500;
+    });
+    // Şerit kendiliğinden durmadan İngilizce ile Türkçe arasında gider gelir
     if (!reduce) {
-      const o = new IntersectionObserver(es => {
-        if (!es[0].isIntersecting) return;
-        o.disconnect();
-        const t0 = performance.now();
-        const step = t => {
-          const k = Math.min(1, (t - t0) / 2200);
-          const v = 50 + Math.sin(k * Math.PI * 2) * 35;
+      let visible = false;
+      const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .35 });
+      io.observe(cmp);
+      const period = 10000, t0 = performance.now();
+      const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      const frame = t => {
+        if (visible && t > pauseUntil) {
+          const k = ((t - t0) % period) / period;
+          let v;
+          if (k < .12) v = 85;
+          else if (k < .42) v = 85 - 70 * ease((k - .12) / .3);
+          else if (k < .55) v = 15;
+          else if (k < .85) v = 15 + 70 * ease((k - .55) / .3);
+          else v = 85;
           set(v); range.value = v;
-          if (k < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      }, { threshold: .5 });
-      o.observe(cmp);
+        }
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
     }
   }
 })();
