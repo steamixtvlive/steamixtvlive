@@ -96,69 +96,8 @@
     show();
   }
 
-  // Uygulama ekranları slaytı
-  const stage = document.getElementById('gallery');
-  const imgs = stage ? Array.from(stage.querySelectorAll('img')) : [];
-  const cap = document.getElementById('galleryCap');
-  const shotTitle = document.getElementById('showcaseTitle');
-  const counter = document.getElementById('showcaseCount');
-  const thumbsWrap = document.getElementById('showcaseThumbs');
-  const pad = n => String(n).padStart(2, '0');
-  let current = 0, timer;
-  const dots = [];
-  const apply = i => {
-    current = (i + imgs.length) % imgs.length;
-    imgs.forEach((im, j) => im.classList.toggle('on', j === current));
-    if (cap) cap.textContent = imgs[current].dataset.cap || '';
-    if (shotTitle) shotTitle.textContent = imgs[current].alt || '';
-    if (counter) counter.textContent = `${pad(current + 1)} / ${pad(imgs.length)}`;
-    dots.forEach((d, j) => { d.classList.toggle('on', j === current); d.setAttribute('aria-selected', String(j === current)); });
-    const active = dots[current];
-    if (active && thumbsWrap && thumbsWrap.scrollWidth > thumbsWrap.clientWidth) {
-      thumbsWrap.scrollTo({ left: active.offsetLeft - thumbsWrap.clientWidth / 2 + active.offsetWidth / 2, behavior: 'smooth' });
-    }
-  };
-  const auto = () => {
-    clearInterval(timer);
-    if (!reduce && !mobile && !document.hidden && imgs.length > 1) timer = setInterval(() => apply(current + 1), 3500);
-  };
-  const select = i => { apply(i); auto(); };
-  if (stage && imgs.length) {
-    imgs.forEach((im, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'showcase-thumb';
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', im.alt);
-      const thumb = document.createElement('img');
-      thumb.src = im.getAttribute('src');
-      thumb.alt = '';
-      thumb.loading = 'lazy';
-      dot.append(thumb);
-      dot.addEventListener('click', () => select(i));
-      thumbsWrap?.append(dot);
-      dots.push(dot);
-    });
-    document.getElementById('showcasePrev')?.addEventListener('click', () => select(current - 1));
-    document.getElementById('showcaseNext')?.addEventListener('click', () => select(current + 1));
-    document.getElementById('showcaseZoom')?.addEventListener('click', () => {
-      const im = imgs[current];
-      if (im) openBox(im.currentSrc || im.src);
-    });
-    stage.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); select(current - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); select(current + 1); }
-    });
-    stage.addEventListener('mouseenter', () => clearInterval(timer));
-    stage.addEventListener('mouseleave', auto);
-    stage.addEventListener('focusin', () => clearInterval(timer));
-    stage.addEventListener('focusout', auto);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(timer); else auto(); });
-    apply(0);
-    auto();
-  }
+  // Uygulama görselini tam boyut aç
 
-  // Galeri: tıklayınca tam boyut
   const openBox = src => {
     const box = document.createElement('div');
     box.className = 'lightbox';
