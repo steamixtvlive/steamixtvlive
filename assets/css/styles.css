@@ -337,6 +337,32 @@ h1 {
   .hm-base { height: 10px; }
 }
 
+
+/* Hero: fotoğraf sahnesi, ekranların içinde dönen sahneler */
+.hero-poster {
+  position: relative; width: 100%; max-width: 600px; margin: 0 auto;
+  aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px;
+  border: 1px solid var(--line2); background: #05070a;
+  box-shadow: 0 50px 100px -45px rgba(0, 0, 0, .9), 0 0 90px -35px rgba(14, 165, 233, .35);
+  container-type: inline-size;
+}
+.hp-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hp-screen { position: absolute; overflow: hidden; background: #000; }
+.hp-left {
+  left: 14.2%; top: 33%; width: 34.4%; height: 35%;
+  clip-path: polygon(0 0, 100% 0, 100% 54%, 94% 54%, 94% 100%, 0 100%);
+}
+.hp-right {
+  left: 52.3%; top: 37.2%; width: 23.5%; height: 27.3%;
+}
+.hp-screen .hm-a.rev, .hp-screen .hm-b.rev { animation-delay: -4s; }
+.hp-screen .hm-subs-head { font-size: clamp(5px, 1.25cqw, 8.5px); }
+.hp-screen .hm-tr { font-size: clamp(7px, 1.85cqw, 11.5px); }
+.hp-screen .hm-en { display: none; }
+@media (max-width: 620px) {
+  .hero-poster { border-radius: 14px; box-shadow: 0 22px 50px -26px rgba(0, 0, 0, .85); }
+}
+
 /* Platform şeridi */
 .strip { margin-top: 40px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .strip .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 40px; color: var(--muted); font-weight: 600; font-size: 15px; }
