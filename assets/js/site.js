@@ -60,64 +60,6 @@
     if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in');
   }), 1500);
 
-  // Uygulama görüntüsü: eğik başlar, görününce düzleşir
-  const win = document.getElementById('heroWindow');
-  if (win) {
-    if (reduce) win.classList.add('flat');
-    else setTimeout(() => win.classList.add('flat'), 450);
-  }
-
-  // Canlı çeviri gösterisi: İngilizce satır gelir, Türkçesi yazılır
-  const lines = [
-    ['MIRA', "The bridge collapsed last winter. We'll have to wade through the river.", 'Köprü geçen kış çöktü. Nehri yürüyerek geçmemiz gerekecek.'],
-    ['ARTHUR', 'We need to reach the wagon before nightfall.', 'Gece olmadan arabaya ulaşmalıyız.'],
-    ['Görev', 'Find the old lighthouse keeper.', 'Yaşlı deniz feneri bekçisini bul.'],
-    ['KAI', "Stay close to me and keep your weapon ready.", 'Bana yakın dur ve silahını hazır tut.'],
-  ];
-  const en = document.getElementById('demoEn');
-  const tr = document.getElementById('demoTr');
-  if (en && tr) {
-    let i = 0;
-    const show = async () => {
-      const [who, e, t] = lines[i++ % lines.length];
-      en.textContent = `${who}: ${e}`;
-      tr.innerHTML = '';
-      const w = document.createElement('span'); w.className = 'who'; w.textContent = `${who}: `;
-      const body = document.createElement('span');
-      const caret = document.createElement('span'); caret.className = 'caret';
-      tr.append(w, body, caret);
-      if (reduce || mobile) { body.textContent = t; }
-      else {
-        await new Promise(r => setTimeout(r, 380));
-        for (const ch of t) { body.textContent += ch; await new Promise(r => setTimeout(r, 18)); }
-      }
-      setTimeout(show, mobile ? 4400 : 3200);
-    };
-    show();
-  }
-
-  // Uygulama görselini tam boyut aç
-
-  const openBox = src => {
-    const box = document.createElement('div');
-    box.className = 'lightbox';
-    box.innerHTML = `<img src="${src}" alt=""><span class="x">Kapat ✕</span><span class="pan">Parmağınla kaydırarak gez</span>`;
-    const close = () => { box.classList.remove('on'); setTimeout(() => box.remove(), 300); removeEventListener('keydown', esc); };
-    const esc = e => { if (e.key === 'Escape') close(); };
-    box.addEventListener('click', close);
-    addEventListener('keydown', esc);
-    document.body.appendChild(box);
-    // Dar ekranda görsel okunur boyutta açılır; parmakla kaydırılarak gezilir (ortadan başlar)
-    const im = box.querySelector('img');
-    const center = () => { box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2; };
-    if (im.complete) center(); else im.addEventListener('load', center);
-    requestAnimationFrame(() => box.classList.add('on'));
-  };
-  document.querySelectorAll('#heroWindow img, .theme-row img').forEach(img => {
-    img.style.cursor = 'zoom-in';
-    img.addEventListener('click', () => openBox(img.currentSrc || img.src));
-  });
-
   // Lisans sayacı: açılışta 2.880'e sayar
   const sold = document.getElementById('soldCount');
   if (sold) {

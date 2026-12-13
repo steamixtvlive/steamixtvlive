@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261214y">
+<link rel="stylesheet" href="/assets/css/styles.css?v=20261214z">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/LimitedAvailability"},"featureList":["Ekrandaki yazıyı OCR ile okuma","Anında Türkçe altyazı","PC + PS5 Remote Play","Hazır yama kütüphanesi","İkinci ekran","Her gün 2 saat ücretsiz kullanım"]}
 </script>
@@ -103,16 +103,58 @@
         <p class="hero-motto">Oku · Çevir · Oyna</p>
       </div>
       <div class="hero-stage reveal">
-        <div class="stage">
-          <div class="window" id="heroWindow">
-            <div class="bar"><i></i><i></i><i></i></div>
-            <img src="/assets/img/app/01-kontrol-merkezi.jpg" width="1600" height="933" alt="LUMİNA ana ekranı: canlı oyun görüntüsü, okunan alan ve başlatma düğmeleri">
+        <div class="hm-wrap" aria-hidden="true">
+          <div class="hm-frame">
+            <div class="hm-screen">
+              <div class="hm-icons">
+                <span class="hm-dicon"><i><svg><use href="#i-pc"/></svg></i><em>Bu Bilgisayar</em></span>
+                <span class="hm-dicon"><i><img src="/assets/img/logo.svg" width="24" height="24" alt=""></i><em>LUMİNA</em></span>
+                <span class="hm-dicon"><i class="hm-di-game"><svg><use href="#i-pad"/></svg></i><em>Oyunlarım</em></span>
+              </div>
+              <div class="hm-win">
+                <div class="hm-title">
+                  <span class="hm-tleft"><img src="/assets/img/logo.svg" width="18" height="18" alt="">LUMİNA — Canlı Çeviri</span>
+                  <span class="hm-wctl"><i>—</i><i>▢</i><i class="hm-wx">✕</i></span>
+                </div>
+                <div class="hm-view">
+                  <div class="hm-scene hm-a">
+                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="Red Dead Redemption 2'de Arthur Morgan konuşma sahnesi" loading="eager" fetchpriority="high" decoding="async">
+                    <span class="hm-shade"></span>
+                    <div class="hm-subs">
+                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
+                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
+                      <p class="hm-en">Rain's coming. We keep moving.</p>
+                    </div>
+                  </div>
+                  <div class="hm-scene hm-b">
+                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="GTA 6'da Jason ve Lucia'nın oyun içi sahnesi" loading="eager" decoding="async">
+                    <span class="hm-shade"></span>
+                    <div class="hm-subs">
+                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
+                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
+                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
+                    </div>
+                  </div>
+                  <span class="hm-live"><i></i>CANLI ÇEVİRİ</span>
+                  <span class="hm-sweep"></span>
+                </div>
+              </div>
+              <div class="hm-task">
+                <span class="hm-weather"><i></i><b>18°</b></span>
+                <span class="hm-ticons">
+                  <span class="hm-ticon hm-tw"><svg><use href="#i-win"/></svg></span>
+                  <span class="hm-ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
+                  <span class="hm-ticon"><svg><use href="#i-pc"/></svg></span>
+                  <span class="hm-ticon on"><img src="/assets/img/logo.svg" width="18" height="18" alt=""></span>
+                  <span class="hm-ticon"><svg><use href="#i-screens"/></svg></span>
+                </span>
+                <span class="hm-tray"><svg><use href="#i-wifi"/></svg><span>22:48</span></span>
+              </div>
+            </div>
+            <span class="hm-brand">LUMİNA</span>
           </div>
-          <div class="float-sub" aria-live="off">
-            <div class="lbl"><span class="dot"></span>CANLI ÇEVİRİ</div>
-            <div class="en" id="demoEn"></div>
-            <div class="tr" id="demoTr"></div>
-          </div>
+          <div class="hm-neck"></div>
+          <div class="hm-base"></div>
         </div>
       </div>
     </div>
@@ -804,9 +846,9 @@
   </div>
 </footer>
 
-<script src="/assets/js/site.js?v=20261214y" defer></script>
+<script src="/assets/js/site.js?v=20261214z" defer></script>
 <script src="/assets/js/protect.js?v=20261212b" defer></script>
-<script src="/assets/js/kumanda.js?v=20261214y" defer></script>
+<script src="/assets/js/kumanda.js?v=20261214z" defer></script>
 </body>
 </html>
 
