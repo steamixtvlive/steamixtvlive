@@ -708,6 +708,19 @@ footer .legal { flex-basis: 100%; font-size: 12.5px; opacity: .75; }
   .showcase-zoom, .showcase-count, .showcase-nav { background: rgba(6, 9, 14, .84); }
   .cover-stamp { background: rgba(4, 24, 14, .94); }
 
+  /* Hazır çeviri: yarı saydam katmanlar bazı telefon GPU'larında gri kaplama
+     gibi görünüyordu. Mobilde tamamen opak, net zeminler kullan. */
+  .ready {
+    background:
+      radial-gradient(120% 120% at 100% 0%, #1a1730 0%, #12161d 58%),
+      #12161d;
+  }
+  .ready-stat { background: #171d25; border-color: rgba(255, 255, 255, .1); }
+  .ready-game { background: #0f151d; border-color: rgba(255, 255, 255, .09); }
+  .rg-name .new { display: none; }
+  /* Büyük panelde giriş kaplaması olmasın: mobilde doğrudan görünür. */
+  .ready.reveal { opacity: 1; transform: none; transition: none; }
+
   /* Belirme animasyonu: blur yok */
   .reveal { filter: none; transform: translateY(14px); transition: opacity .45s ease, transform .55s var(--ease); }
   .reveal.in { transform: none; }
