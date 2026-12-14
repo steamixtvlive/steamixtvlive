@@ -30,7 +30,7 @@ robots.txt / sitemap.xml
 
 `/indir/windows` adresi, Windows setup dosyasını sunucu tarafında `LUM-NA` deposunun
 son sürümünden çeker. Tarayıcı adres çubuğunda GitHub adresi görünmez; dosya
-`lumina setup.exe` adıyla indirilir.
+`lumina-setup.exe` adıyla indirilir.
 
 ## Marka
 
