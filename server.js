@@ -403,6 +403,30 @@ process.on('uncaughtException', function (e) {
   console.error('UNCAUGHT', e);
 });
 
+// BAKIM MODU: Düzeltmeler doğrulanana kadar site ve indirme kapalıdır.
+// Açmak için false yap.
+const MAINTENANCE = true;
+
+function sendMaintenance(res) {
+  const html = [
+    '<!doctype html><html lang="tr"><head><meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<meta name="robots" content="noindex">',
+    '<title>LUMİNA — Bakımdayız</title>',
+    '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070a12;color:#e8ecf4;font-family:Segoe UI,system-ui,sans-serif;text-align:center;padding:24px}main{max-width:520px}h1{font-size:34px;margin:0 0 12px;letter-spacing:.06em}p{color:#9aa7bd;line-height:1.6;margin:0}</style>',
+    '</head><body><main><h1>LUMİNA</h1>',
+    '<p><b style="color:#e8ecf4">Bakımdayız.</b><br>Ürünümüz şu an bakımda; düzeltmeler tamamlanınca tekrar açılacağız. Anlayışınız için teşekkür ederiz.</p>',
+    '</main></body></html>'
+  ].join('');
+  res.writeHead(503, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'Retry-After': '3600',
+    'X-Robots-Tag': 'noindex'
+  });
+  res.end(html);
+}
+
 const server = http.createServer((req, res) => {
   let pathname;
   try {
@@ -414,6 +438,11 @@ const server = http.createServer((req, res) => {
 
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+  if (MAINTENANCE && pathname !== '/api/health') {
+    sendMaintenance(res);
+    return;
+  }
 
   if (pathname === '/indir/windows' || pathname === '/download/windows') {
     streamDownload(
