@@ -41,19 +41,13 @@ const WINDOWS_FILENAME = 'lumina setup.exe';
 const WINDOWS_FILENAME_UTF8 = 'lumina setup.exe';
 
 // Shopier sipariş numaraları, Shopier API'si üzerinden sunucuda doğrulanır.
-// Token önce Render ortam değişkeninden okunur; yoksa aşağıdaki yedek kullanılır.
 const LICENSE_CODES = new Set(
   (process.env.LUMINA_LICENSE_CODES || '')
     .split(',')
     .map((code) => code.trim().toUpperCase())
     .filter(Boolean)
 );
-// Kullanıcı isteğiyle yedek token repo içinde tanımlıdır. Render panelinden SHOPIER_API_TOKEN
-// tanımlandığında bu yedek yerine ortam değişkeni kullanılır.
-const SHOPIER_API_TOKEN = (
-  process.env.SHOPIER_API_TOKEN ||
-  'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI1ZjhiNmI0YTI5MDM1YjE5ODk3ZWQxMjNkYWFhMDQ5MyIsImp0aSI6IjExZmQ0NmIyYjY2NjUyNzM3YTg5ZjY4MzAzNDBhZmE5MzA4ZjNmZDg2YTY2YzdiZDMxZDhkNzhiMWM5ZThiZDE4MDc5YThjMDhkYjA2M2EyZjQ2YTkxOTAyMGMxYzdiOTFkZDVkYjlhYjllYmMwN2ZmMzc4ZGI5MzI1YjFiOTQ3ZTU1NTIwYzUyNDYxMjMxMzk3OTkxODY3M2Q4YzVmNzEiLCJpYXQiOjE3OTcwNzM5MTAsIm5iZiI6MTc5NzA3MzkxMCwiZXhwIjoxOTU0ODU4NjcwLCJzdWIiOjI1MDk2OTYsInNjb3BlcyI6WyJvcmRlcnM6cmVhZCIsIm9yZGVyczp3cml0ZSIsInByb2R1Y3RzOnJlYWQiLCJwcm9kdWN0czp3cml0ZSIsInNoaXBwaW5nczpyZWFkIiwic2hpcHBpbmdzOndyaXRlIiwiZGlzY291bnRzOnJlYWQiLCJkaXNjb3VudHM6d3JpdGUiLCJwYXlvdXRzOnJlYWQiLCJyZWZ1bmRzOnJlYWQiLCJyZWZ1bmRzOndyaXRlIiwic2hvcDpyZWFkIiwic2hvcDp3cml0ZSJdfQ.NmC7-VLiI4dXskuFVCR9wa0Mbi1YojHubIV_Dg3YCZz5WBlywRlGGNB3r2SEcnFshLKV_nF5lhMNFZCblkX5TakiXPejqOKOJJUJ00_hAHOjk2-kInIyjxofW3Xyom-8L5TR8Ss_rLF5xcpdGnglxLhVXyc9QiAjMNmMjb8LVewB2TNiIiFKigzpHlIX1qyYQE2DuyoKjEu5RPRlPS-7WZo2krD-dNNRIG83-UUiWi9A1508Y_pfkjbgoOTOIzy3NCuwfMOlgfg4ud4LenkUJHSY7Ez-N62wEe8ebnlqQKpuYn-x69O8i6fcPMx4LczUqNywtY-P8Fm3NFL_AHXR-w'
-).trim();
+const SHOPIER_API_TOKEN = (process.env.SHOPIER_API_TOKEN || '').trim();
 const SHOPIER_ORDER_API = (process.env.SHOPIER_ORDER_API || '').trim();
 const SHOPIER_API_BASE = (process.env.SHOPIER_API_BASE || 'https://api.shopier.com/v1').replace(
   /\/+$/,
@@ -481,7 +475,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname === '/license-codes.json' || pathname === '/data/license-codes.json') {
+  if (!/^\/(?:index\.html|robots\.txt|sitemap\.xml|assets\/[\w./-]+)?$/.test(pathname) || pathname.includes('..')) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
     return;
