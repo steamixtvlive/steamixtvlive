@@ -1,37 +1,11 @@
-# LUMİNA — Tanıtım Sitesi
+# LUMİNA · Tanıtım ve indirme sitesi
 
-LUMİNA masaüstü uygulamasının tek sayfalık tanıtım sitesi. Koyu tema, kumanda/oyun odaklı
-arayüz ve uygulamanın gerçek ekran görüntüleri kullanılır.
+Node.js 22 veya üzeriyle npm ci, npm test, npm run build ve npm start komutlarını çalıştırın. Yerel sunucu 3000 numaralı portta açılır.
 
-## Yapı
+Render servisi main dalındaki değişiklikleri alır. Sunucuda SHOPIER_API_TOKEN ortam değişkenini tanımlayın ve ürünü SHOPIER_PRODUCT_IDS=51676164 olarak ayarlayın. Ek ürünler virgülle ayrılabilir. Anahtarları repoya veya ön yüz derlemesine eklemeyin. Daha önce yayımlanmış anahtarları Shopier üzerinden iptal edin.
 
-```
-index.html              # tek sayfa (hero, özellikler, canlı çeviri, ekranlar, planlar, indir, SSS)
-assets/css/styles.css   # tasarım sistemi + responsive
-assets/js/main.js       # splash, menü, scroll spy, reveal, SSS
-assets/img/app/         # uygulamadan alınan ekran görüntüleri
-assets/img/logo.svg     # LUMİNA logosu
-assets/img/favicon.svg  # favicon
-server.js               # statik sunucu + Windows setup indirme akışı
-render.yaml             # Render web servisi
-robots.txt / sitemap.xml
-```
-
-## Deploy (Render)
-
-`steamixtvlive/steamixtvlive` deposu Render'daki `luminatranslator` servisine bağlıdır.
-`main` dalına push yapıldığında site otomatik yeniden deploy edilir.
-
-- Site: `https://luminatranslator.onrender.com`
-- Start: `node server.js`
-- Build: `npm install`
-
-## İndirme
-
-`/indir/windows` adresi, Windows setup dosyasını sunucu tarafında `LUM-NA` deposunun
-son sürümünden çeker. Tarayıcı adres çubuğunda GitHub adresi görünmez; dosya
-`lumina setup.exe` adıyla indirilir.
-
-## Marka
-
-© **RENDIR MEDİA 2027** — TÜM HAKLARI SAKLIDIR
+- /indir/windows ve /download/windows her istekte GitHub’daki güncel kararlı LUMINA sürümünün luminasetup.exe dosyasına yönlendirir.
+- /api/health yapılandırma durumunu gösterir. shopierOrders alanı yalnızca anahtarın tanımlı olduğunu belirtir. Geçerli sipariş kontrolü ayrıca yapılmalıdır.
+- /pat.php ve /api/activate POST ile sipariş doğrular. Unutulan anahtarlar doğrulama hatası döndürür.
+- /assets/guide klasöründe 90 saniyelik MP4, Türkçe altyazı, poster ve arayüz önizlemeleri bulunur.
+- Bakım ekranı için MAINTENANCE=true kullanın. Normal yayında kapalı tutun.

@@ -1,7 +1,13 @@
 services:
   - type: web
     name: luminatranslator
-    env: node
-    buildCommand: npm install
+    runtime: node
+    buildCommand: npm ci && npm run build
     startCommand: node server.js
+    healthCheckPath: /api/health
     autoDeploy: true
+    envVars:
+      - key: SHOPIER_API_TOKEN
+        sync: false
+      - key: SHOPIER_PRODUCT_IDS
+        value: "51676164"

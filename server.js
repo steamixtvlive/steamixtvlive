@@ -1,14 +1,14 @@
 const http = require('http');
-const https = require('https');
+const { pipeline } = require('node:stream');
 const fs = require('fs');
 const path = require('path');
 
 const PORT = Number(process.env.PORT) || 3000;
-const ROOT = __dirname;
+const ROOT = fs.existsSync(path.join(__dirname, 'dist/index.html')) ? path.join(__dirname, 'dist') : __dirname;
 
 // Yerel çalıştırmada .env dosyasını oku (git'e eklenmez). Render'da değerler panelden gelir.
 try {
-  const envPath = path.join(ROOT, '.env');
+  const envPath = path.join(__dirname, '.env');
   if (fs.existsSync(envPath)) {
     for (const rawLine of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
       const line = rawLine.trim();
@@ -30,15 +30,8 @@ try {
   // .env okunamazsa ortam değişkenleri kullanılmaya devam eder.
 }
 
-// Setup dosyası, LUMİNA deposunun son sürümünden sunucu tarafında çekilir.
-// Tarayıcı adres çubuğunda yalnızca site adresi görünür; GitHub adresi gösterilmez.
-const WINDOWS_ASSET = 'luminasetup.exe';
-const WINDOWS_SOURCE =
-  process.env.WINDOWS_DOWNLOAD_URL ||
-  'https://github.com/steamixtvlive/LUM-NA/releases/latest/download/' +
-    encodeURIComponent(WINDOWS_ASSET);
-const WINDOWS_FILENAME = 'lumina setup.exe';
-const WINDOWS_FILENAME_UTF8 = 'lumina setup.exe';
+const WINDOWS_SOURCE = 'https://github.com/steamixtvlive/LUMINA/releases/latest/download/luminasetup.exe';
+const VERSION = require('./package.json').version;
 
 // Shopier sipariş numaraları, Shopier API'si üzerinden sunucuda doğrulanır.
 const LICENSE_CODES = new Set(
@@ -54,7 +47,7 @@ const SHOPIER_API_BASE = (process.env.SHOPIER_API_BASE || 'https://api.shopier.c
   ''
 );
 const SHOPIER_PRODUCT_IDS = new Set(
-  (process.env.SHOPIER_PRODUCT_IDS || process.env.SHOPIER_PRODUCT_ID || '49624023')
+  (process.env.SHOPIER_PRODUCT_IDS || process.env.SHOPIER_PRODUCT_ID || '51676164')
     .split(',')
     .map((id) => id.trim())
     .filter(Boolean)
@@ -96,9 +89,16 @@ function readJsonBody(req) {
 function rateLimited(ip) {
   const now = Date.now();
   const attempts = (activationAttempts.get(ip) || []).filter((at) => now - at < 60_000);
+  if (attempts.length >= 12) return true;
+  if (activationAttempts.size > 5000) {
+    for (const [key, vals] of activationAttempts) {
+      if (now - vals[vals.length - 1] >= 60000) activationAttempts.delete(key);
+    }
+    if (activationAttempts.size > 5000 && !activationAttempts.has(ip)) return true;
+  }
   attempts.push(now);
   activationAttempts.set(ip, attempts);
-  return attempts.length > 12;
+  return false;
 }
 
 function normalizeOrderCode(value) {
@@ -115,6 +115,7 @@ function isPaidShopierOrder(order) {
   const paymentStatus = String(order.paymentStatus || '').toLowerCase();
   if (paymentStatus && paymentStatus !== 'paid') return false;
   const status = String(order.status || '').toLowerCase();
+  if (['cancelled','canceled','refunded','returned','failed','voided'].includes(status)) return false;
   const paidByStatus = SHOPIER_PAID_STATUSES.has(status) || order.is_paid === true;
   if (!paymentStatus && !paidByStatus) return false;
   if (Array.isArray(order.refunds) && order.refunds.length > 0) return false;
@@ -131,13 +132,7 @@ function shopierOrderMatchesCode(order, code) {
 
 function isLuminaShopierOrder(order) {
   const items = Array.isArray(order.lineItems) ? order.lineItems : [];
-  return items.some((item) => {
-    const productId = String(item.productId || '').trim();
-    const title = String(item.title || '').toUpperCase();
-    return (
-      SHOPIER_PRODUCT_IDS.has(productId) || title.includes('LUMINA') || title.includes('LUMİNA')
-    );
-  });
+  return items.some(item => SHOPIER_PRODUCT_IDS.has(String(item?.productId ?? item?.product?.id ?? '').trim()));
 }
 
 async function shopierOrderLookup(code) {
@@ -154,10 +149,11 @@ async function shopierOrderLookup(code) {
   try {
     const single = await fetch(`${SHOPIER_API_BASE}/orders/${encodeURIComponent(orderId)}`, {
       headers,
-      signal: AbortSignal.timeout(12_000)
+      signal: AbortSignal.timeout(5500)
     });
     if (single.ok) {
-      order = await single.json().catch(() => null);
+      const payload = await single.json();
+      order = payload?.data || payload;
     } else if (single.status === 401 || single.status === 403) {
       return { state: 'auth-error' };
     } else if (single.status !== 404 && single.status !== 400) {
@@ -173,7 +169,7 @@ async function shopierOrderLookup(code) {
     try {
       const listResponse = await fetch(`${SHOPIER_API_BASE}/orders`, {
         headers,
-        signal: AbortSignal.timeout(12_000)
+        signal: AbortSignal.timeout(5500)
       });
       if (listResponse.status === 401 || listResponse.status === 403) {
         return { state: 'auth-error' };
@@ -183,6 +179,7 @@ async function shopierOrderLookup(code) {
       const list = Array.isArray(listData)
         ? listData
         : (listData && (listData.data || listData.items)) || [];
+      if (!Array.isArray(list)) return {state:'upstream-error'};
       order = list.find((item) => shopierOrderMatchesCode(item, orderId)) || null;
     } catch {
       return { state: 'upstream-error' };
@@ -204,8 +201,8 @@ async function verifyWithLegacyGate(code) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${SHOPIER_API_TOKEN}`
     },
-    body: JSON.stringify({ order_code: code, code, api_key: SHOPIER_API_TOKEN }),
-    signal: AbortSignal.timeout(12_000)
+    body: JSON.stringify({ order_code: code, code }),
+    signal: AbortSignal.timeout(5500)
   });
   if (!response.ok) return false;
   const payload = await response.json().catch(() => ({}));
@@ -232,7 +229,8 @@ async function evaluateCode(code) {
 }
 
 async function handleActivation(req, res) {
-  const ip = req.socket.remoteAddress || 'unknown';
+  const forwarded = process.env.RENDER && req.headers['x-forwarded-for'];
+  const ip = (forwarded && forwarded.split(',').at(-1).trim()) || req.socket.remoteAddress || 'unknown';
   if (rateLimited(ip)) {
     res.writeHead(429, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ ok: false, message: 'Çok fazla deneme. Bir dakika sonra tekrar dene.' }));
@@ -248,6 +246,11 @@ async function handleActivation(req, res) {
     return;
   }
 
+  if (!body || typeof body !== 'object' || (body.product && body.product !== 'lumina-pro')) {
+    res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(JSON.stringify({ok: false, message: 'Geçersiz istek.'}));
+    return;
+  }
   const code = normalizeCode(body.code || body.order_code || body.orderNumber);
   if (!/^[A-Z0-9][A-Z0-9._-]{5,39}$/.test(code)) {
     res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -268,7 +271,7 @@ async function handleActivation(req, res) {
       JSON.stringify({
         ok: false,
         message:
-          'Doğrulama servisi henüz etkin değil. Sipariş kodunu destek ekibine gönder; lisansın kısa süre içinde açılsın.'
+          'Doğrulama geçici olarak kullanılamıyor. Sipariş kodunu sakla ve daha sonra tekrar dene.'
       })
     );
     return;
@@ -316,6 +319,8 @@ async function handleActivation(req, res) {
 }
 
 const MIME = {
+  '.mp4': 'video/mp4',
+  '.vtt': 'text/vtt; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
@@ -334,72 +339,7 @@ const MIME = {
   '.webmanifest': 'application/manifest+json'
 };
 
-function streamDownload(res, source, filename, mime, label, filenameUtf8) {
-  function get(url, redirects) {
-    const client = url.startsWith('https:') ? https : http;
-    const req = client.get(
-      url,
-      {
-        headers: {
-          'User-Agent': 'LUMINA-Site/1.0',
-          Accept: 'application/octet-stream'
-        }
-      },
-      (upstream) => {
-        if (upstream.statusCode >= 300 && upstream.statusCode < 400 && upstream.headers.location) {
-          if (redirects > 6) {
-            res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' }).end(label + ' alınamadı.');
-            upstream.resume();
-            return;
-          }
-          const next = new URL(upstream.headers.location, url).href;
-          upstream.resume();
-          get(next, redirects + 1);
-          return;
-        }
-        if (upstream.statusCode !== 200) {
-          res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' }).end(label + ' şu anda indirilemiyor.');
-          upstream.resume();
-          return;
-        }
-        const disposition = filenameUtf8
-          ? 'attachment; filename="' +
-            filename +
-            '"; filename*=UTF-8\'\'' +
-            encodeURIComponent(filenameUtf8)
-          : 'attachment; filename="' + filename + '"';
-        const headers = {
-          'Content-Type': mime,
-          'Content-Disposition': disposition,
-          'Cache-Control': 'no-cache',
-          'X-Content-Type-Options': 'nosniff'
-        };
-        if (upstream.headers['content-length']) headers['Content-Length'] = upstream.headers['content-length'];
-        res.writeHead(200, headers);
-        upstream.pipe(res);
-      }
-    );
-    req.on('error', () => {
-      if (!res.headersSent) {
-        res.writeHead(502, { 'Content-Type': 'text/plain; charset=utf-8' }).end(label + ' şu anda indirilemiyor.');
-      } else {
-        res.end();
-      }
-    });
-  }
-  get(source, 0);
-}
-
-process.on('unhandledRejection', function (e) {
-  console.error('UNHANDLED', e);
-});
-process.on('uncaughtException', function (e) {
-  console.error('UNCAUGHT', e);
-});
-
-// BAKIM MODU: Düzeltmeler doğrulanana kadar site ve indirme kapalıdır.
-// Açmak için false yap.
-const MAINTENANCE = true;
+const MAINTENANCE = process.env.MAINTENANCE === 'true';
 
 function sendMaintenance(res) {
   const html = [
@@ -439,14 +379,7 @@ const server = http.createServer((req, res) => {
   }
 
   if (pathname === '/indir/windows' || pathname === '/download/windows') {
-    streamDownload(
-      res,
-      WINDOWS_SOURCE,
-      WINDOWS_FILENAME,
-      'application/vnd.microsoft.portable-executable',
-      'Windows kurulum dosyası',
-      WINDOWS_FILENAME_UTF8
-    );
+    res.writeHead(302, { Location: WINDOWS_SOURCE, 'Cache-Control': 'no-store' }).end();
     return;
   }
 
@@ -466,6 +399,8 @@ const server = http.createServer((req, res) => {
     res.end(
       JSON.stringify({
         ok: true,
+        version: VERSION,
+        maintenance: MAINTENANCE,
         licenseConfigured:
           LICENSE_CODES.size > 0 || Boolean(SHOPIER_API_TOKEN) || Boolean(SHOPIER_ORDER_API),
         shopierOrders: Boolean(SHOPIER_API_TOKEN),
@@ -475,43 +410,54 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (!/^\/(?:index\.html|robots\.txt|sitemap\.xml|assets\/[\w./-]+)?$/.test(pathname) || pathname.includes('..')) {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Not Found');
+  if (!['GET','HEAD'].includes(req.method)) {
+    res.writeHead(405,{Allow:'GET, HEAD'}).end();
     return;
   }
-
-  if (pathname === '/') pathname = '/index.html';
-
-  const filePath = path.join(ROOT, path.normalize(pathname).replace(/^([/\\])+/, ''));
-  if (!filePath.startsWith(ROOT)) {
-    res.writeHead(403).end('Forbidden');
+  if (pathname === '/') pathname='/index.html';
+  if (!/^\/(?:index\.html|robots\.txt|sitemap\.xml|assets\/[\w./-]+)$/.test(pathname) || pathname.includes('..')) {
+    res.writeHead(404).end('Not Found');
     return;
   }
-
-  fs.stat(filePath, (err, stat) => {
-    if (!err && stat.isFile()) {
-      const ext = path.extname(filePath).toLowerCase();
-      const type = MIME[ext] || 'application/octet-stream';
-      const noCache = ext === '.html' || ext === '.css' || ext === '.js' || ext === '.svg';
-      res.writeHead(200, {
-        'Content-Type': type,
-        'Cache-Control': noCache ? 'no-cache, must-revalidate' : 'public, max-age=3600'
-      });
-      fs.createReadStream(filePath).pipe(res);
-      return;
-    }
-    const index = path.join(ROOT, 'index.html');
-    fs.readFile(index, (e2, buf) => {
-      if (e2) {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not Found');
+  if (pathname.startsWith('/assets/') && !pathname.startsWith('/assets/guide/') &&
+      !['/assets/img/logo.png','/assets/img/favicon.png','/assets/fonts/dm-sans.ttf'].includes(pathname)) {
+    res.writeHead(404).end('Not Found');
+    return;
+  }
+  const file = path.join(ROOT, pathname);
+  fs.stat(file, (err, info) => {
+    if (err || !info.isFile()) { res.writeHead(404).end('Not Found'); return; }
+    const ext = path.extname(file).toLowerCase();
+    const headers = {
+      'Content-Type': MIME[ext] || 'application/octet-stream',
+      'Cache-Control': ['.html','.css','.js'].includes(ext) ? 'no-cache' : 'public, max-age=3600',
+      'Accept-Ranges':'bytes'
+    };
+    let start=0;
+    let end=info.size-1;
+    const range = req.headers.range;
+    if (range) {
+      const parts = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (parts && parts[1]) {
+        start = Number(parts[1]);
+        if (parts[2]) end = Math.min(Number(parts[2]), end);
+      } else if (parts && parts[2]) {
+        start = Math.max(0,info.size-Number(parts[2]));
+      } else start = info.size;
+      if (start > end || start >= info.size) {
+        res.writeHead(416, {'Content-Range':'bytes */'+info.size}).end();
         return;
       }
-      res.writeHead(200, { 'Content-Type': MIME['.html'] }).end(buf);
-    });
+      headers['Content-Range']='bytes '+start+'-'+end+'/'+info.size;
+    }
+    headers['Content-Length']=end-start+1;
+    res.writeHead(range ? 206 : 200, headers);
+    if (req.method === 'HEAD' || info.size === 0) { res.end(); return; }
+    pipeline(fs.createReadStream(file, {start,end}),res,()=>{});
   });
 });
 
-server.listen(PORT, () => {
-  console.log('LUMİNA sitesi http://localhost:' + PORT + ' adresinde yayında');
-});
+if (require.main === module) {
+  server.listen(PORT, '0.0.0.0', () => console.log('LUMİNA v'+VERSION+' · '+PORT));
+}
+module.exports = { server };

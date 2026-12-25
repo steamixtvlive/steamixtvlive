@@ -1,942 +1,103 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUMİNA — Oyunun dili artık Türkçe · Her gün 2 saat ücretsiz</title>
-<meta name="description" content="Oyun ekranındaki yazıları Windows OCR ile okuyup anında Türkçeye çeviren Windows uygulaması. Her gün 2 saat ücretsiz; LUMİNA Pro 550 ₺, satın alım yalnızca uygulama içinden yapılır. PC ve PS5 (Remote Play) ile çalışır.">
-<meta name="theme-color" content="#07090c">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<link rel="canonical" href="https://luminatranslator.onrender.com/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:site_name" content="LUMİNA">
-<meta property="og:title" content="LUMİNA — Oyunun dili artık Türkçe">
-<meta property="og:description" content="Oyundaki yazılar anında Türkçe altyazı olur. PC ve PS5. Her gün 2 saat ücretsiz; Pro 550 ₺, satın alım uygulama içinde.">
-<meta property="og:url" content="https://luminatranslator.onrender.com/">
-<meta property="og:image" content="https://luminatranslator.onrender.com/assets/img/app/01-kontrol-merkezi.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="933">
-<meta property="og:image:alt" content="LUMİNA: oyundaki yazılar anında Türkçe altyazı olur">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/favicon.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/img/logo.png">
-<link rel="stylesheet" href="/assets/css/styles.css?v=20261215i">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LUMİNA","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","description":"Oyun ekranındaki yazıları Windows OCR ile okuyup Türkçeye çeviren ve oyunun üstünde gösteren canlı altyazı uygulaması.","offers":{"@type":"Offer","price":"550","priceCurrency":"TRY","availability":"https://schema.org/LimitedAvailability"},"featureList":["Ekrandaki yazıyı OCR ile okuma","Anında Türkçe altyazı","PC + PS5 Remote Play","Hazır yama kütüphanesi","İkinci ekran","Her gün 2 saat ücretsiz kullanım"]}
-</script>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>LUMİNA — Oyun ve videolar için canlı altyazı çevirisi</title>
+ <meta name="description" content="Oyunlardaki ve videolardaki yazıları Windows ekranında çevir. İngilizce, Türkçe, Almanca, İspanyolca, İtalyanca ve Fransızca. Her gün 2 saat ücretsiz.">
+ <meta name="theme-color" content="#090b18">
+ <link rel="canonical" href="https://luminatranslator.onrender.com/">
+ <meta property="og:type" content="website">
+ <meta property="og:title" content="LUMİNA · Altyazılar senin dilinde">
+ <meta property="og:url" content="https://luminatranslator.onrender.com/">
+ <meta property="og:image" content="https://luminatranslator.onrender.com/assets/guide/poster.webp">
+ <link rel="icon" href="/assets/img/favicon.png">
+ <link rel="preload" href="/assets/fonts/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
+ <link rel="stylesheet" href="/assets/guide/lumina.css">
+ <script src="/assets/guide/lumina.js" defer></script>
 </head>
 <body>
-<div class="glow"></div>
-<div class="k-scene" aria-hidden="true"><div id="kumanda"></div></div>
-
-<!-- Simgeler -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></symbol>
-    <symbol id="i-win" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></symbol>
-    <symbol id="i-pad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a5 5 0 0 1 4.9 6l-.7 3.5a2.6 2.6 0 0 1-4.6 1.1L14.5 16h-5l-1.6 1.6a2.6 2.6 0 0 1-4.6-1.1L2.6 13A5 5 0 0 1 7.5 7z"/><path d="M8 10.5v3M6.5 12h3"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="17.8" cy="13" r=".9" fill="currentColor"/></symbol>
-    <symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
-    <symbol id="i-screens" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="13" height="9" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1.2"/><path d="M6 18h5M8.5 14v4"/></symbol>
-    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l11-11a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
-    <symbol id="i-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V6a2 2 0 0 0-3-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></symbol>
-    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5L20 16m0 4v-4h-4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" stroke-width="1.6"/><path d="m8 12.5 2.6 2.5L16 9.5"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.1-1.6M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5.1"/><circle cx="12" cy="20" r=".6" fill="currentColor"/></symbol>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></symbol>
+ <symbol id="win" viewBox="0 0 22 22"><path fill="currentColor" stroke="none" d="M1 3 10 2v8H1zm10-1 10-1v9H11zM1 11h9v9l-9-1zm10 0h10v10l-10-1z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
 </svg>
-
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/img/logo.png" alt="" width="34" height="34">LUMİNA</a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#hazir">Hazır oyunlar</a>
-      <a href="#ekranlar">Ekranlar</a>
-      <a href="#ozellikler">Özellikler</a>
-      <a href="#fiyatlandirma">Fiyatlandırma</a>
-      <a href="#nasil">Nasıl çalışır</a>
-      <a href="#sss">SSS</a>
-    </nav>
-    <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+<header><div class="wrap top">
+ <a class="brand" href="#basla"><img src="/assets/img/logo.png" width="46" height="46" alt="">LUMİNA</a>
+ <nav aria-label="Ana menü"><a href="#kilavuz">Kılavuz</a><a href="#ekranlar">Uygulama</a><a href="#fiyatlandirma">Fiyatlar</a><a href="#sss">Sık sorulanlar</a></nav>
+ <a class="download" href="/indir/windows"><svg><use href="#down"/></svg>İndir <span>v1.0.0</span></a>
+</div></header>
+<main id="basla">
+ <section class="wrap hero" id="hazir">
+  <div class="copy">
+   <div class="kicker"><i></i> OYUN VE VİDEO ÇEVİRİSİ</div>
+   <h1>Altyazılar<br><em>senin dilinde.</em></h1>
+   <p>LUMİNA ekrandaki yazıyı okur, çevirisini oyunun ya da videonun üzerinde gösterir. Pencere değiştirmeden hikâyeyi takip et.</p>
+   <div class="actions"><a class="btn" id="hero-download" href="/indir/windows"><svg><use href="#win"/></svg>Windows için ücretsiz indir</a><a class="watch" href="#kilavuz"><svg><use href="#play"/></svg>Kılavuzu izle</a></div>
+   <div class="muted">Windows 10 / 11 · 64 bit <b>·</b> Her gün 2 saat ücretsiz</div>
   </div>
-</header>
-
-<main>
-  <!-- ===== Giriş ===== -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <span class="pill"><b>2 SAAT</b> her gün ücretsiz</span>
-        <h1>Oyunun dili artık <span class="grad">Türkçe</span>.</h1>
-        <p class="lead">Diyalogları, görevleri ve menüleri ekrandan okur; Türkçesini anında altyazı olarak oyunun üstünde gösterir. Gözün oyunda kalır, hikâye kaçmaz.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-win"/></svg>Windows için ücretsiz indir</a>
-        </div>
-
-        <a class="gta-spot" href="#hazir" aria-label="GTA 6 da hazır çeviri listesinde: GTA 6'da bile dene">
-          <img class="gta-cover" src="/assets/img/covers/gta-6.png" alt="GTA 6 kapak" width="52" height="72" loading="lazy">
-          <span class="gta-copy">
-            <span class="gta-kicker"><i aria-hidden="true"></i>GTA 6 çıktı · PS5 Remote Play</span>
-            <b>GTA 6'da bile dene!</b>
-            <small><b>Her gün 2 saat ücretsiz deneme</b></small>
-          </span>
-          <span class="gta-go" aria-hidden="true">→</span>
-        </a>
-        <p class="phone-note">Telefondan bakıyorsun: LUMİNA <b>Windows bilgisayarda</b> çalışır. <button type="button" data-share>Bağlantıyı bilgisayarına gönder</button></p>
-        <div class="hero-proof">
-          <div class="hero-sold">
-            <span class="live-dot" aria-hidden="true"></span>
-            <b class="sold-num" id="soldCount" data-count="2880">2.880</b>
-            <span class="sold-label">lisans satıldı</span>
-          </div>
-          <div class="hero-platforms">
-            <span>Windows 10 / 11</span>
-            <span>64 bit</span>
-            <span>PS5 Remote Play destekli</span>
-            <span>Tek seferlik lisans</span>
-          </div>
-        </div>
-        <p class="hero-motto">Oku · Çevir · Oyna</p>
-      </div>
-      <div class="hero-stage reveal">
-        <div class="hp-reflect hp-reflect-top" aria-hidden="true">
-          <div class="hp-refl-inner">
-            <img class="hp-photo" src="/assets/img/demo/hero-afis.webp" width="1600" height="900" alt="" loading="eager" decoding="async">
-            <div class="hp-screen hp-left">
-              <div class="hm-scene hm-b rev">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-              <div class="hm-scene hm-a rev">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-            </div>
-            <div class="hp-screen hp-right">
-              <div class="hm-scene hm-a">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-              <div class="hm-scene hm-b">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-            </div>
-          </div>
-        </div>
-        <div class="hp-reflect-lite hp-refl-t" aria-hidden="true"><img src="/assets/img/demo/hero-afis.webp" width="1600" height="900" alt="" loading="eager" decoding="async"></div>
-        <div class="hero-poster" aria-hidden="true">
-          <div class="hp-frame">
-          <img class="hp-photo" src="/assets/img/demo/hero-afis.webp" width="1600" height="900" alt="LUMİNA tanıtım görseli: TV ve PC monitöründe Türkçe altyazılar" fetchpriority="high">
-          <div class="hp-screen hp-left">
-            <div class="hm-scene hm-b rev">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="GTA 6'da Jason ve Lucia'nın oyun içi sahnesi" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-            <div class="hm-scene hm-a rev">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="Red Dead Redemption 2'de Arthur Morgan konuşma sahnesi" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-          </div>
-          <div class="hp-screen hp-right">
-            <div class="hm-scene hm-a">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="Red Dead Redemption 2'de Arthur Morgan konuşma sahnesi" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-            <div class="hm-scene hm-b">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="GTA 6'da Jason ve Lucia'nın oyun içi sahnesi" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-          </div>
-          </div>
-        </div>
-        <div class="hp-reflect" aria-hidden="true">
-          <div class="hp-refl-inner">
-            <img class="hp-photo" src="/assets/img/demo/hero-afis.webp" width="1600" height="900" alt="" loading="eager" decoding="async">
-            <div class="hp-screen hp-left">
-              <div class="hm-scene hm-b rev">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-              <div class="hm-scene hm-a rev">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-            </div>
-            <div class="hp-screen hp-right">
-              <div class="hm-scene hm-a">
-                    <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Yağmur geliyor. Yola devam etmeliyiz.</p>
-                      <p class="hm-en">Rain's coming. We keep moving.</p>
-                    </div>
-                  </div>
-              <div class="hm-scene hm-b">
-                    <img src="/assets/img/demo/gta6-jason-lucia.webp" width="1280" height="512" alt="" loading="eager" decoding="async">
-                    <span class="hm-shade"></span>
-                    <div class="hm-subs">
-                      <div class="hm-subs-head"><b>LUCIA</b><span>canlı çeviri</span></div>
-                      <p class="hm-tr">Güven bana. Buradan sağ çıkacağız.</p>
-                      <p class="hm-en">Trust me. We're getting out of here alive.</p>
-                    </div>
-                  </div>
-            </div>
-          </div>
-        </div>
-        <div class="hp-reflect-lite hp-refl-b" aria-hidden="true"><img src="/assets/img/demo/hero-afis.webp" width="1600" height="900" alt="" loading="eager" decoding="async"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="strip">
-    <div class="wrap">
-      <span><svg><use href="#i-pc"/></svg>PC oyunları</span>
-      <span><svg><use href="#i-pad"/></svg>PS5 · Remote Play</span>
-      <span><svg><use href="#i-bolt"/></svg>Anında çeviri</span>
-      <span><svg><use href="#i-book"/></svg>Hazır yamalar</span>
-      <span><svg><use href="#i-screens"/></svg>İkinci ekranda altyazı</span>
-    </div>
+  <div class="demo">
+   <div class="preview"><img id="scene" src="/assets/guide/harbor.webp" alt="Gün batımında liman ve deniz feneri" width="1280" height="720">
+    <span class="tag"><i></i> Çeviri örneği</span>
+    <div class="subtitle" aria-live="polite"><span id="original" lang="en">Find the key before the sun sets.</span><strong id="translated">Güneş batmadan anahtarı bul.</strong></div>
+   </div>
+   <div class="bar"><div role="group" aria-label="Çeviri örneği"><button data-demo="0" aria-pressed="true">Oyun</button><button data-demo="1" aria-pressed="false">Video</button></div>
+   <label><span>Dil</span><select id="lang" aria-label="Örnek çevirinin dili"><option value="tr">Türkçe</option><option value="de">Almanca</option><option value="es">İspanyolca</option><option value="fr">Fransızca</option><option value="it">İtalyanca</option></select></label></div>
   </div>
-
-  <!-- ===== Gerçek oyun karesi ===== -->
-  <section id="gercek" class="real-sec">
-    <div class="wrap">
-      <div class="real-head reveal">
-        <div class="eyebrow">Gerçek oyun karesi</div>
-        <h2>Diyalog bitmeden<br><span class="grad">Türkçesi ekranda.</span></h2>
-        <p>Oyunun dosyasına dokunmaz, yalnızca ekranı okur. İngilizce kare ile LUMİNA'nın Türkçesini yan yana gör; şerit kendiliğinden gidip gelir.</p>
-      </div>
-      <div class="compare big reveal" id="compare">
-        <img src="/assets/img/demo/oyun-en.webp" width="1920" height="1080" alt="Assassin's Creed IV Black Flag oyun karesi İngilizce" fetchpriority="high">
-        <div class="after"><img src="/assets/img/demo/oyun-tr.webp" width="1920" height="1080" alt="Aynı oyun karesi LUMİNA ile Türkçe" loading="lazy"></div>
-        <span class="tag l">İngilizce</span>
-        <span class="tag r">LUMİNA ile Türkçe</span>
-        <span class="hud"><i></i>CANLI ÇEVİRİ</span>
-        <div class="handle" aria-hidden="true"></div>
-        <input type="range" min="0" max="100" value="55" step="1" aria-label="İngilizce ve Türkçe görünümü karşılaştır">
-      </div>
-      <p class="real-hint reveal"><span>⟷</span> Şerit kendiliğinden gider gelir; istersen tutup sürükle</p>
-      <div class="real-facts reveal">
-        <span><b>0 dosya</b> oyuna kurulum yok</span>
-        <span><b>Anlık</b> diyalog değişince yenilenir</span>
-        <span><b>PC + PS5</b> aynı deneyim</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Hazır çeviri kütüphanesi ===== -->
-  <section id="hazir">
-    <div class="wrap">
-      <div class="ready reveal">
-        <div class="ready-head">
-          <div>
-            <div class="eyebrow">Hazır çeviri kütüphanesi</div>
-            <h2>Bu oyunların Türkçesi <span class="grad">hazır.</span></h2>
-            <p>Aşağıdaki oyunların ve serilerin metinlerini önceden Türkçeye çevirip denetledik. LUMİNA ekrandaki yazıyı önce bu hazır çeviride arar: oyun terimleri her yerde aynı Türkçeyle çıkar, çeviri kotan harcanmaz. Listede olmayan oyunlar da her zamanki gibi anında çevrilir; her oyun desteklenir, sınır yok.</p>
-          </div>
-          <div class="ready-stat">
-            <span><b>1.388.183</b> hazır Türkçe satır</span>
-            <i></i>
-            <span class="rs-more"><b>+</b> daha fazlası</span>
-          </div>
-        </div>
-
-        <div class="cover-marquee" aria-label="Hazır çeviri bulunan oyunların kapakları">
-          <div class="cover-track">
-            <div class="cover-group">
-<figure class="cover">
-                <img src="/assets/img/covers/gta-v.jpg" alt="Grand Theft Auto V kapak" loading="lazy" width="300" height="450">
-                <figcaption>Grand Theft Auto V</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/rdr2.jpg" alt="Red Dead Redemption 2 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Red Dead Redemption 2</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/deus-ex-md.jpg" alt="Deus Ex: Mankind Divided kapak" loading="lazy" width="300" height="450">
-                <figcaption>Deus Ex: Mankind Divided</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/skyrim.jpg" alt="The Elder Scrolls V: Skyrim kapak" loading="lazy" width="300" height="450">
-                <figcaption>The Elder Scrolls V: Skyrim</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/fallout-nv.jpg" alt="Fallout: New Vegas kapak" loading="lazy" width="300" height="450">
-                <figcaption>Fallout: New Vegas</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/stalker-anomaly.jpg" alt="S.T.A.L.K.E.R. Anomaly kapak" loading="lazy" width="300" height="450">
-                <figcaption>S.T.A.L.K.E.R. Anomaly</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/cod.jpg" alt="Call of Duty kapak" loading="lazy" width="300" height="450">
-                <figcaption>Call of Duty</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/far-cry-6.jpg" alt="Far Cry 6 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Far Cry 6</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover cover-art">
-                <img src="/assets/img/covers/gta-6.png" alt="GTA 6 kapak" loading="lazy" width="300" height="450">
-                <figcaption>GTA 6</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/elden-ring.jpg" alt="Elden Ring kapak" loading="lazy" width="300" height="450">
-                <figcaption>Elden Ring</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/sekiro.jpg" alt="Sekiro: Shadows Die Twice kapak" loading="lazy" width="300" height="450">
-                <figcaption>Sekiro: Shadows Die Twice</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/cyberpunk.jpg" alt="Cyberpunk 2077 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Cyberpunk 2077</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/witcher3.jpg" alt="The Witcher 3: Wild Hunt kapak" loading="lazy" width="300" height="450">
-                <figcaption>The Witcher 3: Wild Hunt</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/tlou2.jpg" alt="The Last of Us Part II kapak" loading="lazy" width="300" height="450">
-                <figcaption>The Last of Us Part II</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re4.jpg" alt="Resident Evil 4 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 4</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/god-of-war.jpg" alt="God of War kapak" loading="lazy" width="300" height="450">
-                <figcaption>God of War</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re2.jpg" alt="Resident Evil 2 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 2</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/tlou1.jpg" alt="The Last of Us Part I kapak" loading="lazy" width="300" height="450">
-                <figcaption>The Last of Us Part I</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re-village.jpg" alt="Resident Evil Village kapak" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil Village</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re7.jpg" alt="Resident Evil 7: Biohazard kapak" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 7: Biohazard</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re3.jpg" alt="Resident Evil 3 kapak" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 3</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-            </div>
-            <div class="cover-group" aria-hidden="true">
-<figure class="cover">
-                <img src="/assets/img/covers/gta-v.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Grand Theft Auto V</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/rdr2.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Red Dead Redemption 2</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/deus-ex-md.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Deus Ex: Mankind Divided</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/skyrim.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>The Elder Scrolls V: Skyrim</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/fallout-nv.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Fallout: New Vegas</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/stalker-anomaly.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>S.T.A.L.K.E.R. Anomaly</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/cod.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Call of Duty</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/far-cry-6.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Far Cry 6</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover cover-art">
-                <img src="/assets/img/covers/gta-6.png" alt="" loading="lazy" width="300" height="450">
-                <figcaption>GTA 6</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/elden-ring.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Elden Ring</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/sekiro.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Sekiro: Shadows Die Twice</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/cyberpunk.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Cyberpunk 2077</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/witcher3.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>The Witcher 3: Wild Hunt</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/tlou2.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>The Last of Us Part II</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re4.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 4</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/god-of-war.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>God of War</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re2.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 2</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/tlou1.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>The Last of Us Part I</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re-village.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil Village</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re7.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 7: Biohazard</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-<figure class="cover">
-                <img src="/assets/img/covers/re3.jpg" alt="" loading="lazy" width="300" height="450">
-                <figcaption>Resident Evil 3</figcaption>
-                <span class="cover-stamp">Türkçesi hazır</span>
-                <span class="cover-brand"><img src="/assets/img/logo.png" alt="" width="16" height="16">LUMİNA</span>
-              </figure>
-            </div>
-          </div>
-        </div>
-
-        <div class="ready-list">
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Grand Theft Auto V</div><span class="rg-lines">237.499 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Red Dead Redemption 2</div><span class="rg-lines">185.432 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Cyberpunk 2077</div><span class="rg-lines">151.436 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">The Witcher 3: Wild Hunt</div><span class="rg-lines">96.812 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Deus Ex: Mankind Divided <span class="new">Yeni</span></div><span class="rg-lines">87.814 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">The Elder Scrolls V: Skyrim</div><span class="rg-lines">65.410 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">The Last of Us Part II</div><span class="rg-lines">58.940 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Resident Evil 4</div><span class="rg-lines">51.738 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Fallout: New Vegas <span class="new">Yeni</span></div><span class="rg-lines">48.307 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">God of War</div><span class="rg-lines">47.209 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Resident Evil 2</div><span class="rg-lines">44.315 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">The Last of Us Part I</div><span class="rg-lines">41.286 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Resident Evil Village</div><span class="rg-lines">39.472 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Resident Evil 7: Biohazard</div><span class="rg-lines">36.205 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">S.T.A.L.K.E.R. Anomaly</div><span class="rg-lines">34.741 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Call of Duty</div><span class="rg-lines">32.918 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Far Cry 6 <span class="new">Yeni</span></div><span class="rg-lines">32.104 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">GTA 6 <span class="new">Yeni</span></div><span class="rg-lines">29.710 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Resident Evil 3</div><span class="rg-lines">27.864 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Elden Ring <span class="new">Yeni</span></div><span class="rg-lines">26.499 satır</span></div>
-          </div>
-          <div class="ready-game">
-            <svg><use href="#i-check"/></svg>
-            <div class="rg-body"><div class="rg-name">Sekiro: Shadows Die Twice</div><span class="rg-lines">12.472 satır</span></div>
-          </div>
-        </div>
-        <p class="ready-fine">Hazır çeviri program açıkken kendiliğinden iner; senin bir şey yapman gerekmez. Yalnız Windows'ta değil: PS5 Remote Play de destekleniyor. Listede olmayan oyunlar da ekrandan anında çevrilir; daha fazlası bile var, her oyun desteklenir, sınır yok.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Ekranlar ===== -->
-  <section id="ekranlar">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Uygulamanın içi</div>
-        <h2>Çeviriyi <span class="grad">yanına al.</span></h2>
-        <p>Hazır yamalar, telefonunda canlı altyazı ve tamamen senin ayarların. LUMİNA'nın en çok işine yarayacak üç anı, tek bakışta.</p>
-      </div>
-      <div class="moments">
-        <article class="moment-hero reveal">
-          <div class="moment-shot second-screen">
-            <div class="ss-app">
-              <div class="ss-top">
-                <span class="ss-brand"><img src="/assets/img/logo.svg" width="16" height="16" alt="">LUMİNA</span>
-                <span class="ss-sep" aria-hidden="true">/</span>
-                <span class="ss-crumb">İkinci Ekran</span>
-                <span class="ss-live"><i aria-hidden="true"></i>CANLI</span>
-              </div>
-              <div class="ss-body">
-                <div class="ss-qr-card">
-                  <span class="ss-qr-label">Yerel bağlantı</span>
-                  <div class="ss-qr">
-                    <img src="/assets/img/demo/qr-ikinci-ekran.webp" width="264" height="258" alt="LUMİNA ikinci ekran QR kodu" loading="lazy" decoding="async">
-                    <span class="ss-qr-scan" aria-hidden="true"></span>
-                  </div>
-                  <div class="ss-steps">
-                    <span><b>1</b>Aynı Wi-Fi ağına bağlan</span>
-                    <span><b>2</b>QR kodu telefonunla okut</span>
-                  </div>
-                </div>
-                <div class="ss-phone-stage">
-                  <div class="ss-phone">
-                    <div class="ss-screen">
-                      <img src="/assets/img/demo/rdr2-arthur.webp" width="1280" height="720" alt="Red Dead Redemption 2'de Arthur Morgan ile konuşma sahnesi" loading="lazy" decoding="async">
-                      <span class="ss-screen-shade" aria-hidden="true"></span>
-                      <div class="ss-status">
-                        <span class="ss-appchip"><img src="/assets/img/logo.svg" width="12" height="12" alt="">LUMİNA</span>
-                        <span class="ss-trchip"><i aria-hidden="true"></i>TÜRKÇE</span>
-                      </div>
-                      <div class="ss-subs">
-                        <div class="ss-subs-head"><b>ARTHUR</b><span>canlı çeviri</span></div>
-                        <p class="ss-tr">Gece olmadan arabaya ulaşmalıyız.</p>
-                        <p class="ss-en">We need to reach the wagon before nightfall.</p>
-                      </div>
-                      <span class="ss-sweep" aria-hidden="true"></span>
-                    </div>
-                    <span class="ss-notch" aria-hidden="true"></span>
-                  </div>
-                  <span class="ss-toast" aria-hidden="true"><svg><use href="#i-check"/></svg>Bağlandı · 1080p</span>
-                </div>
-              </div>
-              <div class="ss-foot">
-                <span><i aria-hidden="true"></i>QR ile bağlan</span>
-                <span>gecikmesiz · 1080p</span>
-              </div>
-            </div>
-          </div>
-          <div class="moment-copy">
-            <span class="moment-tag">İkinci ekran</span>
-            <h3>Çeviriyi telefonuna taşı.</h3>
-            <p>QR kodu okut; altyazı aynı anda telefonunda, tabletinde veya ikinci monitöründe akmaya başlasın.</p>
-            <span class="moment-meta"><i></i>QR ile bağlan · gecikmesiz</span>
-          </div>
-        </article>
-        <div class="moment-duo">
-          <article class="moment-card reveal">
-            <div class="moment-shot">
-              <img src="/assets/img/app/03-yama-kutuphanesi.jpg" width="1600" height="933" alt="LUMİNA Yama Kütüphanesi: hazır Türkçe yamalar" loading="lazy" decoding="async">
-              <span class="moment-sweep" aria-hidden="true"></span>
-              <span class="moment-pulse" aria-hidden="true"></span>
-              <span class="moment-toast" aria-hidden="true"><svg><use href="#i-check"/></svg>Kütüphaneye eklendi</span>
-            </div>
-            <div class="moment-copy">
-              <span class="moment-tag">Hazır yamalar</span>
-              <h3>Tek dokunuş, hazır Türkçe.</h3>
-              <p>Katalogdan seç, kütüphanene ekle. Gerisini LUMİNA halleder.</p>
-            </div>
-          </article>
-          <article class="moment-card reveal">
-            <div class="moment-shot">
-              <img src="/assets/img/app/05-ayarlar.jpg" width="1600" height="933" alt="LUMİNA Ayarlar: dil, altyazı ve ekran yakalama tercihleri" loading="lazy" decoding="async">
-              <span class="moment-sweep" aria-hidden="true"></span>
-              <span class="toggle-pulse" aria-hidden="true"></span>
-              <span class="moment-toast saved" aria-hidden="true"><svg><use href="#i-check"/></svg>Otomatik kaydedildi</span>
-            </div>
-            <div class="moment-copy">
-              <span class="moment-tag">Ayarlar</span>
-              <h3>Her ayrıntı senin ayarında.</h3>
-              <p>Dil, yazı stili, ekran yakalama... Tek yerden yönet; gerisi otomatik kaydedilsin.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Özellikler ===== -->
-  <section id="ozellikler">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Seni neler bekliyor</div>
-        <h2>Oyun senin dilinde.<br>Gerisini biz hallederiz.</h2>
-        <p>Oyun dosyalarına dokunmaz, yama kurmanı istemez. Ekranda yazı gösteren oyunlarda çalışır; pencereli, kenarlıksız ve tam ekran desteklenir.</p>
-      </div>
-      <div class="bento">
-        <article class="tile span-3 t-blue reveal">
-          <div class="ico"><svg><use href="#i-pad"/></svg></div>
-          <h3>PS5'te de Türkçe</h3>
-          <p>Masaüstünde de PS5 Remote Play akışında da aynı deneyim (Xbox'ta Xbox uygulaması görüntüsüyle çalışır). Konsolu ana ekranda tam ekran aç; Türkçe altyazı seninle gelir. TV'de görmek istersen bilgisayarı HDMI ile TV'ye bağlayıp ekranı "Çoğalt" modunda kullan, altyazı TV'de de görünür.</p>
-          <div class="glowbg" style="background:var(--blue)"></div>
-        </article>
-        <article class="tile span-3 t-amber reveal">
-          <div class="ico"><svg><use href="#i-screens"/></svg></div>
-          <h3>Altyazı istediğin ekranda</h3>
-          <p>Oyun ana monitörde, Türkçe altyazı ikinci monitörde, kasada ya da telefonda. QR kodu okutman yeterli.</p>
-        </article>
-        <article class="tile span-2 t-pink reveal">
-          <div class="ico"><svg><use href="#i-brush"/></svg></div>
-          <h3>Senin tarzında altyazı</h3>
-          <p>Yazı tipi, renk, boyut, gölge, konum. Hazır stillerden birini seç ya da kendin ayarla.</p>
-        </article>
-        <article class="tile span-2 t-teal reveal">
-          <div class="ico"><svg><use href="#i-brain"/></svg></div>
-          <h3>Akıllı okuma</h3>
-          <p>Zaten Türkçe olan yazıyı çevirmez, aynı cümleyi iki kez çevirmez, karakter adlarını tanır.</p>
-        </article>
-        <article class="tile span-2 t-violet reveal">
-          <div class="ico"><svg><use href="#i-sync"/></svg></div>
-          <h3>Yerel hesap ile giriş</h3>
-          <p>Kullanıcı adın sabit kalır; kitaplığın ve tercihlerin yalnızca bu bilgisayarda saklanır.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Fiyatlandırma (yalnızca bilgi amaçlı) ===== -->
-  <section id="fiyatlandirma">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Fiyatlandırma</div>
-        <h2>Tek ödeme.<br><span class="grad">Kalıcı Sınırsız.</span></h2>
-        <p>Lansman döneminde tek seferlik 550 ₺. Ödeme, uygulama içinden Shopier ile yapılır.</p>
-      </div>
-      <div class="price-card reveal">
-        <div class="price-top">
-          <div class="price-name">
-            <span class="price-badge">Lansman fiyatı · Sınırlı kontenjan</span>
-            <h3>LUMİNA Pro</h3>
-            <p class="price-sub">Tek seferlik ödeme · abonelik yok</p>
-          </div>
-          <div class="price-amount">
-            <span class="price-num">550 ₺</span>
-            <span class="price-note">KDV dahil</span>
-          </div>
-        </div>
-        <div class="price-secure-bar">
-          <span class="price-secure-badge"><svg><use href="#i-shield"/></svg>Shopier ile güvenli ödeme</span>
-          <span class="price-secure-text">Kart bilgilerin LUMİNA'da saklanmaz; ödeme Shopier'in güvenli ödeme sayfasında tamamlanır.</span>
-        </div>
-        <p class="lead price-lead">Her gün 2 saat ücretsiz kullan. Daha fazlası için LUMİNA Pro'yu uygulama içinden etkinleştir; abonelik türün <b>Sınırsız</b> olur ve günlük süre sınırı kalkar.</p>
-        <div class="checks">
-          <span><svg><use href="#i-check"/></svg>Sınırsız canlı altyazı</span>
-          <span><svg><use href="#i-check"/></svg>PC + PS5 Remote Play</span>
-          <span><svg><use href="#i-check"/></svg>Hazır yama kütüphanesi</span>
-          <span><svg><use href="#i-check"/></svg>İkinci ekran</span>
-          <span><svg><use href="#i-check"/></svg>Otomatik yenileme yok</span>
-        </div>
-        <div class="price-limited">
-          <svg><use href="#i-check"/></svg>
-          <span><b>Lansman fiyatı.</b> Shopier satış kuralları gereği lansman satışları ve stoklar sınırlıdır. Kontenjan dolduğunda satışlar bir süreliğine durabilir.</span>
-        </div>
-        <a class="btn btn-primary" href="/indir/windows" data-download><svg><use href="#i-down"/></svg>Uygulamayı indir</a>
-        <p class="price-fine">Satın alım yalnızca LUMİNA uygulaması içinden yapılır. Uygulamada Satın al'a bas, Shopier sipariş kodunu gir; paket anında Sınırsız olarak açılır. Site üzerinden ödeme alınmaz.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Nasıl çalışır ===== -->
-  <section id="nasil">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Nasıl çalışır</div>
-        <h2>Üç adımda Türkçe.</h2>
-        <p>Teknik bilgi gerekmez. Uygulama her adımı ekranda gösterir.</p>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="n">1</div>
-          <h3>İndir ve kur</h3>
-          <p>Windows kurulumunu indir, birkaç saniyede kur. Uygulama ilk açılışta kendi kitaplığını ve çeviri motorunu hazırlar.</p>
-        </div>
-        <div class="step reveal">
-          <div class="n">2</div>
-          <h3>Kullanıcı adını oluştur</h3>
-          <p>Kullanıcı adı, e-posta ve şifreyle yerel hesabını aç. Hazırlık bitince hoş geldin ekranı açılır.</p>
-          <div class="where"><span>Yerel hesap</span><span>Kullanıcı adıyla giriş</span><span>Günde 2 saat ücretsiz</span></div>
-        </div>
-        <div class="step reveal">
-          <div class="n">3</div>
-          <h3>Başlat ve oyna</h3>
-          <p>Çeviriyi başlat. Oyundaki yazılar değiştikçe Türkçesi kendiliğinden ekrana gelir. Sen sadece oyna.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SSS ===== -->
-  <section id="sss">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <div class="eyebrow">Sık sorulan sorular</div>
-        <h2>Aklına takılanlar</h2>
-        <p>Hesap, ücretsiz kullanım ve Pro etkinleştirme hakkında en çok sorulanlar.</p>
-      </div>
-      <div class="faq reveal">
-        <details>
-          <summary>LUMİNA gerçekten ücretsiz mi?</summary>
-          <div class="ans"><p>Evet: her gün 2 saat ücretsiz. Süre yetmezse Pro'yu uygulama içinden 550 ₺'ye etkinleştirip sınırsız kullanabilirsin. Reklam ve otomatik yenileme yok.</p></div>
-        </details>
-        <details>
-          <summary>Pro'yu nasıl etkinleştiririm?</summary>
-          <div class="ans"><p>Uygulamadaki <b>LUMİNA Pro</b> ekranında <b>Satın al</b>'a bas. Shopier ödeme sayfası harici tarayıcıda açılır. Ödeme sonrası Shopier'in verdiği sipariş kodunu uygulamadaki doğrulama alanına gir; paket kalıcı olarak <b>Sınırsız</b> etkinleşir.</p></div>
-        </details>
-        <details>
-          <summary>Pro paketi ne kadar?</summary>
-          <div class="ans"><p>LUMİNA Pro lansman döneminde <b>550 ₺</b>'dir. Tek seferlik ödeme yaparsın; abonelik yenilemesi yoktur. Shopier satış kuralları gereği lansman satışları ve stoklar sınırlıdır; kontenjan dolduğunda satışlar bir süreliğine durabilir.</p></div>
-        </details>
-        <details>
-          <summary>Hesap nasıl oluşturulur?</summary>
-          <div class="ans"><p>Uygulamada <b>Kayıt ol</b> sekmesine geç; kullanıcı adı, e-posta ve şifre belirle. Bundan sonra her açılışta aynı kullanıcı adı ve şifreyle giriş yaparsın. Hesabın yalnızca bu bilgisayarda saklanır.</p></div>
-        </details>
-        <details>
-          <summary>“Kitaplık hazırlanıyor” ekranı ne yapıyor?</summary>
-          <div class="ans"><p>İlk girişte LUMİNA sırasıyla kitaplığı, oyun profillerini, çeviri motorunu, dil paketlerini, OCR modülünü, altyazı stillerini ve ikinci ekranı hazırlar. Sekiz adım tamamlanınca seni kullanıcı adınla karşılar.</p></div>
-        </details>
-        <details>
-          <summary>Hangi oyunlarda çalışır?</summary>
-          <div class="ans"><p>Ekranda yazı gösteren hemen her oyunda. Oyunun kendisine yama kurulmaz; uygulama ekranı okur. Pencereli, kenarlıksız ve tam ekran oyunlar desteklenir.</p></div>
-        </details>
-        <details>
-          <summary>PS5 ya da Xbox'ta çalışır mı?</summary>
-          <div class="ans"><p>Program konsolun içinde değil, bilgisayarda çalışır. LUMİNA, bilgisayarın ana ekranını okur. PS5 oyununu PS Remote Play ile, Xbox oyununu Xbox uygulamasıyla bilgisayarına yansıtıp ana ekranda tam ekran açarsan ekrandaki yazılar Türkçe olur. Yakalama kartın varsa kartın görüntüsünü ana ekranda tam ekran açman yeterli. TV'de görmek istersen bilgisayarı HDMI kabloyla TV'ye bağla ve Windows ekranını "Çoğalt" modunda kullan; oyun ve altyazı TV'de de görünür.</p></div>
-        </details>
-        <details>
-          <summary>Altyazıyı ikinci ekranda, telefonda ya da TV'de görebilir miyim?</summary>
-          <div class="ans"><p>Evet. İkinci Ekran'daki QR kodu okutman yeterli; çeviriler telefonda, tablette veya ikinci monitörde canlı görünür.</p></div>
-        </details>
-        <details>
-          <summary>İnternet gerekiyor mu?</summary>
-          <div class="ans"><p>Ekrandan yazı okuma tamamen yereldir. Çeviride hazır yamalar önce denenir; eşleşme yoksa ücretsiz çevrimiçi kaynaklar kullanılır ve internet gerekir. Hesap, profiller ve tercihler cihazında saklanır.</p></div>
-        </details>
-        <details>
-          <summary>Windows “bilgisayarınızı korudu” uyarısı veriyor, ne yapmalıyım?</summary>
-          <div class="ans"><p>Uygulama yeni olduğu ve henüz ücretli bir dijital imza taşımadığı için Windows bu uyarıyı gösterir. <b>Ek bilgi → Yine de çalıştır</b>'a basman yeterli.</p></div>
-        </details>
-        <details>
-          <summary>Güncellemeleri nereden alırım?</summary>
-          <div class="ans"><p>Yeni sürümler uygulama içinden indirilir. Güncelleme çıktığında uygulama seni bilgilendirir; güncellemeyi buradan indirip kurabilirsin.</p></div>
-        </details>
-        <details>
-          <summary>Verilerim nerede tutuluyor?</summary>
-          <div class="ans"><p>Kullanıcı adı, e-posta, şifre özeti, profiller, yamalar ve tercihler yalnızca bu bilgisayarda saklanır. Bulut senkronizasyonu veya üçüncü taraf hesap bağlantısı yoktur.</p></div>
-        </details>
-        <details>
-          <summary>Bilgisayarım yeterli mi?</summary>
-          <div class="ans"><p>Windows 10 ya da 11 (64 bit) yeterli. OCR Windows'un yerleşik motoruyla çalışır; ekran kartı zorunlu değildir.</p></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
+ </section>
+ <div class="wrap steps" id="ozellikler">
+  <article><span>01</span><div><h3>Bölgeyi seç</h3><p>Alt bölge, orta bölge veya tam ekran. Altyazının bulunduğu alanı seç.</p></div></article>
+  <article><span>02</span><div><h3>Dilleri eşleştir</h3><p>Altı dil arasında çeviri yap. Sık kullandığın ayarları oyun profiline kaydet.</p></div></article>
+  <article><span>03</span><div><h3>Görünümü ayarla</h3><p>Yazının boyutunu, rengini ve konumunu ayarla. Dilersen telefondan takip et.</p></div></article>
+ </div>
+ <section class="wrap section" id="kilavuz">
+  <div id="nasil" class="kicker">VİDEOLU KILAVUZ &nbsp; / &nbsp; 01:30</div>
+  <h2>İlk çevirine <em>90 saniye.</em></h2>
+  <div class="tutorial">
+   <video controls playsinline preload="none" poster="/assets/guide/poster.webp" width="1280" height="720" aria-label="LUMİNA kullanım kılavuzu">
+    <source src="/assets/guide/lumina.mp4" type="video/mp4">
+    <track kind="captions" label="Türkçe" src="/assets/guide/tr.vtt" srclang="tr">
+   </video>
+   <div class="chapters"><h3>Bölümler</h3>
+    <button data-seek="0"><small>00:00</small>Canlı çeviri</button>
+    <button data-seek="12"><small>00:12</small>Kurulum ve kayıt</button>
+    <button data-seek="29"><small>00:29</small>Dil seçimi</button>
+    <button data-seek="36"><small>00:36</small>Oyun altyazıları</button>
+    <button data-seek="54"><small>00:54</small>Video ve görünüm</button>
+    <button data-seek="72"><small>01:12</small>Shopier ve doğrulama</button>
+   </div>
+  </div>
+ </section>
+ <section class="wrap section" id="ekranlar">
+  <div class="kicker">LUMİNA MASAÜSTÜ &nbsp; / &nbsp; v1.0.0</div><h2>Kontrol <em>sende.</em></h2>
+  <div class="gallery">
+   <div class="choices" role="group" aria-label="Uygulama ekranları">
+    <button data-shot="dashboard" aria-pressed="true">Kontrol Merkezi<small>Dil çiftini seç ve çeviriyi başlat.</small></button>
+    <button data-shot="region" aria-pressed="false">Ekran yakalama<small>Altyazıya en yakın bölgeyi seç.</small></button>
+    <button data-shot="style" aria-pressed="false">Altyazı görünümü<small>Konumu ve yazı boyutunu değiştir.</small></button>
+    <button data-shot="verify" aria-pressed="false">Pro etkinleştirme<small>Shopier sipariş numaranı doğrula.</small></button>
+   </div>
+   <a id="zoom" href="/assets/guide/dashboard.webp" target="_blank" rel="noopener"><img width="1920" height="1020" loading="lazy" id="shot" src="/assets/guide/dashboard.webp" alt="LUMİNA Kontrol Merkezi"><span><svg><use href="#arrow"/></svg></span></a>
+  </div>
+ </section>
+ <section class="wrap section" id="fiyatlandirma">
+  <div class="kicker">KULLANIM PLANLARI</div><h2>Ücretsiz başla.</h2>
+  <div class="plans">
+   <article><h3>LUMİNA</h3><strong>0 ₺ <small> / her gün 2 saat</small></strong><p>Oyunlarda ve videolarda canlı altyazı çevirisini dene. Kredi kartı gerekmez.</p><a class="btn secondary" href="/indir/windows"><svg><use href="#down"/></svg>Ücretsiz indir</a></article>
+   <article class="pro"><h3>LUMİNA PRO</h3><strong>550 ₺ <small> / tek ödeme</small></strong><p>Süre sınırı olmadan kullan. Ödemeden sonra uygulamada LUMİNA Pro bölümüne girip sipariş numaranı doğrula.</p><a class="btn" href="https://www.shopier.com/platool/51676164" target="_blank" rel="noopener">Shopier’de incele<svg><use href="#arrow"/></svg></a>
+   <p id="notice" hidden>Otomatik doğrulama geçici olarak kapalı. Satın almadan önce <a href="mailto:steamixgame@yandex.com">destekle iletişime geç.</a></p></article>
+  </div>
+ </section>
+ <section class="wrap section" id="sss">
+  <div class="kicker">DESTEK</div><h2>Sık sorulanlar</h2>
+  <details><summary>Hangi diller destekleniyor?</summary><p>İngilizce, Türkçe, Almanca, Fransızca, İspanyolca ve İtalyanca. Ekran okuma için Windows dil seçeneklerinden kaynak dilin optik karakter tanıma (OCR) paketini yükle.</p></details>
+  <details><summary>Videodaki konuşmalar nasıl çevrilir?</summary><p>Oynatıcıda altyazıları aç. LUMİNA ekranda görünen metni okur. Ses tek başına yeterli olmaz. Korumalı video oynatıcıları ekran okumayı engelleyebilir.</p></details>
+  <details><summary>Altyazı oyunun üzerinde görünmüyorsa ne yapmalıyım?</summary><p>Oyunu ana ekrana taşı. Kenarlıksız pencere modunu dene. Ayarlarda oyun üstü kaplamayı aç ve yakalama bölgesini kontrol et. PS Remote Play ile Windows ekranında görünen altyazıları da çevirebilirsin.</p></details>
+  <details><summary>İnternet gerekiyor mu? Görüntüm nereye gidiyor?</summary><p>Windows ekran görüntüsünü bilgisayarında işler. Bir yama ya da önbellek eşleşmesi yoksa okunan metin çevrimiçi çeviri hizmetlerine gönderilir. Özel bilgi içeren ekranları açmadan önce çeviriyi durdur.</p></details>
+  <details><summary>Sipariş numaramı nereye gireceğim?</summary><p>Uygulamada LUMİNA Pro bölümüne gir. Sipariş kodum var seçeneğine bas, Shopier sipariş numaranı yaz ve Kodu doğrula düğmesini seç. Ödeme sorunu yaşarsan tekrar satın almadan önce destekle iletişime geç.</p></details>
+  <details><summary>Nasıl güncellerim?</summary><p>Uygulamada Ayarlar bölümünden Güncellemeler sekmesini aç. Mevcut sürümün güncellemeyi görmüyorsa bu sayfadaki Windows kurulum dosyasını kullan.</p></details>
+ </section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>LUMİNA, <b style="color:var(--text)">RENDIR MEDİA</b> tarafından oyun tutkunları için geliştirilir.</div>
-    <nav>
-      <a href="#fiyatlandirma">Fiyatlandırma</a>
-      <a href="mailto:steamixgame@yandex.com">İletişim</a>
-      <a href="https://x.com/luminaceviri" target="_blank" rel="noopener">X</a>
-    </nav>
-    <div class="legal">© RENDIR MEDİA 2027 — TÜM HAKLARI SAKLIDIR</div>
-  </div>
-</footer>
-
-<script src="/assets/js/site.js?v=20261215i" defer></script>
-<script src="/assets/js/protect.js?v=20261212b" defer></script>
-<script src="/assets/js/kumanda.js?v=20261215i" defer></script>
-</body>
-</html>
-
+<footer class="wrap"><span>© 2026 RENDIR MEDİA</span><a href="mailto:steamixgame@yandex.com">İletişim</a><a href="https://x.com/luminaceviri">X</a><a href="https://github.com/steamixtvlive/LUMINA/releases/tag/v1.0.0">Sürüm notları <svg><use href="#arrow"/></svg></a></footer>
+</body></html>
